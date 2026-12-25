@@ -22,6 +22,7 @@
       canvasesCount: 49,
       storageSolved: "pe-lab-solved",
       storageLocation: "pe-lab-location",
+      storageVisited: "pe-lab-visited",
       moduleOffset: 1,
       modules: [
         {
@@ -96,6 +97,7 @@
       canvasesCount: 48,
       storageSolved: "pe-adv-lab-solved",
       storageLocation: "pe-adv-lab-location",
+      storageVisited: "pe-adv-lab-visited",
       moduleOffset: 5,
       modules: [
         {
@@ -158,6 +160,17 @@
     }
   ];
 
+  const STUDY_DAYS_KEY = "pe-pwa-study-days";
+
+  function todayKey(offsetDays) {
+    const d = new Date();
+    if (offsetDays) d.setDate(d.getDate() + offsetDays);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
   function resolveFromRoot(rootRel, path) {
     const base = new URL(rootRel || "./", window.location.href);
     return new URL(path, base).href;
@@ -188,13 +201,86 @@
     return null;
   }
 
+  function readVisitedSet(app) {
+    const visited = new Set();
+    if (app.storageVisited) {
+      try {
+        const raw = localStorage.getItem(app.storageVisited);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            arr.forEach((k) => { if (typeof k === "string") visited.add(k); });
+          }
+        }
+      } catch (_) {}
+    }
+    // Any solved quiz or active saved lesson implies the learner visited that lesson
+    readSolvedCount(app).forEach((k) => visited.add(k));
+    const loc = readLocation(app);
+    if (loc && typeof loc.mod === "number" && typeof loc.lesson === "number") {
+      visited.add(loc.mod + "-" + loc.lesson);
+    }
+    return visited;
+  }
+
+  function recordVisit(appId, modIdx, lessonIdx) {
+    const app = getAppById(appId);
+    if (!app) return;
+    if (typeof modIdx === "number" && typeof lessonIdx === "number" && app.storageVisited) {
+      try {
+        const key = modIdx + "-" + lessonIdx;
+        const raw = localStorage.getItem(app.storageVisited);
+        const arr = raw ? JSON.parse(raw) : [];
+        const list = Array.isArray(arr) ? arr : [];
+        if (!list.includes(key)) {
+          list.push(key);
+          localStorage.setItem(app.storageVisited, JSON.stringify(list));
+        }
+      } catch (_) {}
+    }
+    try {
+      const tk = todayKey(0);
+      const raw = localStorage.getItem(STUDY_DAYS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      const set = new Set(Array.isArray(arr) ? arr : []);
+      set.add(tk);
+      const sorted = Array.from(set).sort().slice(-90);
+      localStorage.setItem(STUDY_DAYS_KEY, JSON.stringify(sorted));
+    } catch (_) {}
+  }
+
+  function readStudyStreak() {
+    try {
+      const raw = localStorage.getItem(STUDY_DAYS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr) || arr.length === 0) {
+        return { days: 0, activeToday: false, totalDays: 0 };
+      }
+      const set = new Set(arr);
+      const today = todayKey(0);
+      const activeToday = set.has(today);
+      let cursor = activeToday ? 0 : -1;
+      let streak = 0;
+      while (set.has(todayKey(cursor))) {
+        streak++;
+        cursor--;
+      }
+      return { days: streak, activeToday, totalDays: set.size };
+    } catch (_) {
+      return { days: 0, activeToday: false, totalDays: 0 };
+    }
+  }
+
   window.PE_PWA_CONFIG = {
-    version: "1.2.0",
+    version: "1.3.0",
     suiteName: "Power Electronics & DAB Lab",
     apps,
     resolveFromRoot,
     getAppById,
     readSolvedCount,
-    readLocation
+    readLocation,
+    readVisitedSet,
+    recordVisit,
+    readStudyStreak
   };
 })();

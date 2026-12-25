@@ -7439,6 +7439,26 @@ window.mountModule8 = function (doc, shared) {
 
   function saveLocation(mod, lesson) {
     try { localStorage.setItem("pe-adv-lab-location", JSON.stringify({ mod, lesson })); } catch (_) {}
+    if (lesson !== null && lesson !== undefined) {
+      try {
+        if (window.PE_PWA_CONFIG && window.PE_PWA_CONFIG.recordVisit) {
+          window.PE_PWA_CONFIG.recordVisit("advanced-dab", mod, lesson);
+        } else {
+          const vk = `${mod}-${lesson}`;
+          const vRaw = localStorage.getItem("pe-adv-lab-visited");
+          const vArr = vRaw ? JSON.parse(vRaw) : [];
+          const vList = Array.isArray(vArr) ? vArr : [];
+          if (!vList.includes(vk)) { vList.push(vk); localStorage.setItem("pe-adv-lab-visited", JSON.stringify(vList)); }
+          const d = new Date();
+          const tk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+          const dRaw = localStorage.getItem("pe-pwa-study-days");
+          const dArr = dRaw ? JSON.parse(dRaw) : [];
+          const dSet = new Set(Array.isArray(dArr) ? dArr : []);
+          dSet.add(tk);
+          localStorage.setItem("pe-pwa-study-days", JSON.stringify(Array.from(dSet).sort().slice(-90)));
+        }
+      } catch (_) {}
+    }
     try {
       const target = lesson === null ? `#m${mod + 5}` : `#m${mod + 5}-l${lesson + 1}`;
       if (window.location.hash !== target && window.history && window.history.replaceState) {

@@ -97,23 +97,25 @@
         </div>
       </div>
 
-      <!-- Suite Mastery Stats -->
+      <!-- Live Suite Learner Telemetry -->
       <div class="hub-stats-grid" id="hub-stats">
         <div class="hub-stat">
+          <span class="hub-stat-label">Lessons Explored</span>
+          <span class="hub-stat-value" id="stat-explored">0 / 48</span>
+          <span class="hub-stat-sub" id="stat-explored-sub">Open any module to begin</span>
+          <div class="hub-stat-bar" aria-hidden="true"><div class="hub-stat-bar-fill" id="stat-explored-bar" style="width: 0%;"></div></div>
+        </div>
+        <div class="hub-stat">
+          <span class="hub-stat-label">Quizzes Mastered</span>
           <span class="hub-stat-value" id="stat-quizzes">0 / 48</span>
-          <span class="hub-stat-label">Quizzes Solved</span>
+          <span class="hub-stat-sub" id="stat-quizzes-sub">0% mastered</span>
+          <div class="hub-stat-bar" aria-hidden="true"><div class="hub-stat-bar-fill" id="stat-quizzes-bar" style="width: 0%;"></div></div>
         </div>
         <div class="hub-stat">
-          <span class="hub-stat-value" id="stat-lessons">48</span>
-          <span class="hub-stat-label">Interactive Lessons</span>
-        </div>
-        <div class="hub-stat">
-          <span class="hub-stat-value" id="stat-canvases">97</span>
-          <span class="hub-stat-label">Live Physics Canvases</span>
-        </div>
-        <div class="hub-stat">
-          <span class="hub-stat-value" id="stat-apps">2</span>
-          <span class="hub-stat-label">Installed Labs (Offline)</span>
+          <span class="hub-stat-label">Modules Completed</span>
+          <span class="hub-stat-value" id="stat-modules">0 / 8</span>
+          <span class="hub-stat-sub" id="stat-modules-sub">Complete all 6 quizzes per module</span>
+          <div class="hub-stat-bar" aria-hidden="true"><div class="hub-stat-bar-fill" id="stat-modules-bar" style="width: 0%;"></div></div>
         </div>
       </div>
     </header>
@@ -129,10 +131,9 @@
     </section>
 
     <!-- Lab Series Cards (Rendered from shared/apps-registry.js) -->
-    <section class="space-y-3" aria-labelledby="hub-library-heading">
+    <section class="space-y-4" aria-labelledby="hub-library-heading">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="hub-library-heading" class="m3-title">Interactive Lab Library</h2>
-        <span class="text-xs text-[var(--muted-foreground)] font-mono">100% bundled fonts &amp; CSS &bull; No external runtime CDN</span>
       </div>
       <div id="hub-app-grid" class="hub-app-grid"></div>
     </section>
@@ -196,13 +197,16 @@
 
       // Render Suite Stats & App Cards dynamically from registry
       var totalSolved = 0;
+      var totalVisited = 0;
       var totalLessons = 0;
-      var totalCanvases = 0;
+      var totalModules = 0;
+      var completedModules = 0;
+      var inProgressModules = 0;
       var grid = document.getElementById("hub-app-grid");
 
-      function countModuleSolved(solvedSet, modIdx) {
+      function countModuleItems(itemSet, modIdx) {
         var n = 0;
-        solvedSet.forEach(function (k) {
+        itemSet.forEach(function (k) {
           if (typeof k === "string" && k.indexOf(modIdx + "-") === 0) n++;
         });
         return n;
@@ -233,10 +237,12 @@
 
       cfg.apps.forEach(function (app) {
         var solved = cfg.readSolvedCount(app);
+        var visited = cfg.readVisitedSet ? cfg.readVisitedSet(app) : new Set(solved);
         var loc = cfg.readLocation(app);
         totalSolved += solved.size;
+        totalVisited += visited.size;
         totalLessons += app.lessonsCount;
-        totalCanvases += app.canvasesCount;
+        totalModules += app.modulesCount;
 
         if (app.id === lastAppId && loc) {
           resumeCandidate = { app: app, loc: loc };
@@ -253,8 +259,11 @@
 
         var modChipsHtml = app.modules
           .map(function (m, idx) {
-            var mSolved = countModuleSolved(solved, idx);
+            var mSolved = countModuleItems(solved, idx);
+            var mVisited = countModuleItems(visited, idx);
             var isDone = mSolved >= 6;
+            if (isDone) completedModules++;
+            else if (mVisited > 0 || mSolved > 0) inProgressModules++;
             return (
               '<a class="hub-mod-chip" href="./' + app.entry + m.hash + '">' +
               '  <div class="hub-mod-chip-top">' +
@@ -277,14 +286,9 @@
           '  <h3 class="hub-app-title">' + app.title + '</h3>' +
           '  <p class="hub-app-desc">' + app.description + '</p>' +
           '</div>' +
-          '<div class="hub-app-meta">' +
-          '  <span class="hub-meta-chip">' + app.modulesCount + ' Modules</span>' +
-          '  <span class="hub-meta-chip">' + app.lessonsCount + ' Lessons</span>' +
-          '  <span class="hub-meta-chip">' + app.canvasesCount + ' Canvases</span>' +
-          '</div>' +
           '<div class="hub-progress-wrap">' +
           '  <div class="hub-progress-row">' +
-          '    <span>Quiz Mastery</span>' +
+          '    <span>Explored ' + visited.size + ' / ' + app.lessonsCount + ' &middot; Quizzes ' + solved.size + ' / ' + app.lessonsCount + '</span>' +
           '    <span class="font-mono font-semibold text-[var(--foreground)]">' + pct + '%</span>' +
           '  </div>' +
           '  <div class="hub-progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
@@ -300,10 +304,33 @@
         grid.appendChild(card);
       });
 
+      var expPct = totalLessons > 0 ? Math.round((totalVisited / totalLessons) * 100) : 0;
+      var qPct = totalLessons > 0 ? Math.round((totalSolved / totalLessons) * 100) : 0;
+      var modPct = totalModules > 0 ? Math.round((completedModules / totalModules) * 100) : 0;
+      var streak = cfg.readStudyStreak ? cfg.readStudyStreak() : { days: 0, totalDays: 0 };
+
+      document.getElementById("stat-explored").textContent = totalVisited + " / " + totalLessons;
+      document.getElementById("stat-explored-sub").textContent =
+        totalVisited > 0 ? expPct + "% of lessons explored" : "Open any module to begin";
+      document.getElementById("stat-explored-bar").style.width =
+        (totalVisited > 0 ? Math.max(4, expPct) : 0) + "%";
+
       document.getElementById("stat-quizzes").textContent = totalSolved + " / " + totalLessons;
-      document.getElementById("stat-lessons").textContent = String(totalLessons);
-      document.getElementById("stat-canvases").textContent = String(totalCanvases);
-      document.getElementById("stat-apps").textContent = String(cfg.apps.length);
+      document.getElementById("stat-quizzes-sub").textContent =
+        totalSolved > 0
+          ? qPct + "% mastered · " + (totalLessons - totalSolved) + " left"
+          : "0% mastered";
+      document.getElementById("stat-quizzes-bar").style.width =
+        (totalSolved > 0 ? Math.max(4, qPct) : 0) + "%";
+
+      document.getElementById("stat-modules").textContent = completedModules + " / " + totalModules;
+      var modParts = [];
+      if (inProgressModules > 0) modParts.push(inProgressModules + " in progress");
+      if (streak.days > 0) modParts.push(streak.days + "-day streak");
+      document.getElementById("stat-modules-sub").textContent =
+        modParts.length > 0 ? modParts.join(" · ") : "Complete all 6 quizzes per module";
+      document.getElementById("stat-modules-bar").style.width =
+        (completedModules > 0 ? Math.max(4, modPct) : inProgressModules > 0 ? 4 : 0) + "%";
 
       if (resumeCandidate) {
         var sec = document.getElementById("hub-resume");
