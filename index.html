@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Power Electronics &amp; DAB Lab &mdash; Offline PWA Suite</title>
+  <meta name="description" content="Unified offline-first Progressive Web App housing interactive Power Electronics and Dual Active Bridge (DAB) labs: Part I (Modules 1–4) and Part II (Modules 5–8), with crisp high-DPI canvases and self-hosted fonts." />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./shared/fonts.css" />
+  <link rel="stylesheet" href="./shared/lab-theme.css" />
+  <link rel="stylesheet" href="./shared/lab-utilities.css" />
+  <link rel="stylesheet" href="./shared/lab-core.css" />
+  <script>
+    (function () {
+      try {
+        if (
+          location.protocol === "http:" &&
+          (location.hostname === "ammars.me" ||
+            location.hostname.endsWith(".ammars.me") ||
+            location.hostname.endsWith(".github.io"))
+        ) {
+          location.replace(location.href.replace(/^http:/, "https:"));
+          return;
+        }
+      } catch (_) {}
+      var root = document.documentElement;
+      var savedFont = null;
+      try {
+        var f = localStorage.getItem("pe-pwa-font") || localStorage.getItem("pe-adv-lab-font") || localStorage.getItem("mosfet-lab-font");
+        if (f === "serif" || f === "sans") savedFont = f;
+      } catch (_) {}
+      root.setAttribute("data-reading-font", savedFont || "sans");
+
+      var savedScale = null;
+      try {
+        if (localStorage.getItem("pe-pwa-scale") === "large") savedScale = "large";
+      } catch (_) {}
+      root.setAttribute("data-text-scale", savedScale || "normal");
+
+      var mode = null;
+      try {
+        var saved = localStorage.getItem("pe-pwa-theme") || localStorage.getItem("pe-adv-lab-theme") || localStorage.getItem("mosfet-lab-theme");
+        if (saved === "light" || saved === "dark") mode = saved;
+      } catch (_) {}
+      if (!mode) {
+        var prefersDark = true;
+        try {
+          if (window.matchMedia) {
+            prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          }
+        } catch (_) {}
+        mode = prefersDark ? "dark" : "light";
+      }
+      root.setAttribute("data-standalone-theme", mode);
+      root.classList.toggle("light", mode === "light");
+      root.classList.toggle("dark", mode === "dark");
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute("content", mode === "light" ? "#eef2f8" : "#0b0e14");
+    })();
+  </script>
+</head>
+<body data-pwa-root="./" class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <main class="hub-shell">
+    <!-- Suite Header -->
+    <header class="hub-hero">
+      <div class="hub-hero-top">
+        <div class="min-w-0 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <img src="./assets/icons/icon.svg" alt="" width="36" height="36" style="border-radius: 10px; flex-shrink: 0;" />
+            <h1 class="m3-headline">Power Electronics &amp; DAB Lab</h1>
+          </div>
+          <p class="m3-body-lg">
+            Unified offline-first engineering lab library covering semiconductor switch dynamics, soft switching, single-phase and three-phase Dual Active Bridge converters, isolated Matrix DAB, and hardware sizing.
+          </p>
+        </div>
+
+        <div class="hub-controls shrink-0">
+          <div role="group" aria-label="Color theme" class="theme-switch">
+            <button id="hub-theme-dark" type="button" class="theme-switch-btn" aria-pressed="true" title="Switch to Dark theme">
+              <svg class="w-3.5 h-3.5 shrink-0" width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" /></svg>
+              <span>Dark</span>
+            </button>
+            <button id="hub-theme-light" type="button" class="theme-switch-btn" aria-pressed="false" title="Switch to Light theme">
+              <svg class="w-3.5 h-3.5 shrink-0" width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" /></svg>
+              <span>Light</span>
+            </button>
+          </div>
+          <div role="group" aria-label="Reading typeface" class="theme-switch">
+            <button id="hub-font-sans" type="button" class="theme-switch-btn active" aria-pressed="true" title="Use Sans-serif reading font">
+              <span>Sans</span>
+            </button>
+            <button id="hub-font-serif" type="button" class="theme-switch-btn" aria-pressed="false" title="Use Textbook Serif reading font">
+              <span class="font-serif-preview">Serif</span>
+            </button>
+          </div>
+          <button type="button" class="pwa-scale-btn" data-pwa-scale-toggle aria-pressed="false" title="Increase reading text size">A</button>
+          <span class="pwa-status-pill" data-pwa-status data-state="caching"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Caching…</span></span>
+          <button type="button" class="pwa-install-btn hidden" data-pwa-install>Install App</button>
+        </div>
+      </div>
+
+      <!-- Suite Mastery Stats -->
+      <div class="hub-stats-grid" id="hub-stats">
+        <div class="hub-stat">
+          <span class="hub-stat-value" id="stat-quizzes">0 / 48</span>
+          <span class="hub-stat-label">Quizzes Solved</span>
+        </div>
+        <div class="hub-stat">
+          <span class="hub-stat-value" id="stat-lessons">48</span>
+          <span class="hub-stat-label">Interactive Lessons</span>
+        </div>
+        <div class="hub-stat">
+          <span class="hub-stat-value" id="stat-canvases">97</span>
+          <span class="hub-stat-label">Live Physics Canvases</span>
+        </div>
+        <div class="hub-stat">
+          <span class="hub-stat-value" id="stat-apps">2</span>
+          <span class="hub-stat-label">Installed Labs (Offline)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Continue Studying Quick Resume Card -->
+    <section id="hub-resume" class="hub-resume-card hidden" aria-label="Continue studying">
+      <div class="space-y-1 min-w-0">
+        <span class="m3-overline" style="color: var(--primary);">Continue Studying</span>
+        <div class="m3-title" id="hub-resume-title" style="color: var(--m3-on-primary-container);">Part I &bull; Module 1</div>
+        <p class="text-sm" id="hub-resume-sub" style="color: color-mix(in srgb, var(--m3-on-primary-container) 88%, transparent);">Pick up right where you left off.</p>
+      </div>
+      <a id="hub-resume-link" class="hub-resume-btn" href="./apps/basic-dab/index.html">Resume Lesson</a>
+    </section>
+
+    <!-- Lab Series Cards (Rendered from shared/apps-registry.js) -->
+    <section class="space-y-3" aria-labelledby="hub-library-heading">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="hub-library-heading" class="m3-title">Interactive Lab Library</h2>
+        <span class="text-xs text-[var(--muted-foreground)] font-mono">100% bundled fonts &amp; CSS &bull; No external runtime CDN</span>
+      </div>
+      <div id="hub-app-grid" class="hub-app-grid"></div>
+    </section>
+
+    <!-- Android Chrome Install Tip (hidden automatically when running standalone) -->
+    <aside id="hub-install-tip" class="hub-tip-strip" aria-label="Offline installation guide">
+      <div>
+        <strong>Install on Android Chrome for 100% offline study:</strong>
+        Tap <strong>Install App</strong> above, or open Chrome menu (<code>&#8942;</code>) &rarr; <strong>Add to Home screen / Install app</strong>. Wait until the badge reads <strong>Offline ready</strong> once, and every lesson and canvas works in airplane mode.
+      </div>
+    </aside>
+
+    <!-- Extensible Roadmap Footer -->
+    <footer class="hub-footer">
+      <span>Future apps in this DAB &amp; Power Electronics series will appear automatically in this suite and cache offline.</span>
+      <span class="font-mono text-xs" id="hub-version">v1.0.0</span>
+    </footer>
+  </main>
+
+  <script src="./shared/apps-registry.js"></script>
+  <script src="./shared/pwa-shell.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var cfg = window.PE_PWA_CONFIG;
+      if (!cfg) return;
+
+      var verEl = document.getElementById("hub-version");
+      if (verEl) verEl.textContent = "Suite v" + cfg.version;
+
+      // Hide install tip when already launched as installed standalone PWA
+      try {
+        var isStandalone =
+          (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          window.navigator.standalone === true;
+        if (isStandalone) {
+          var tip = document.getElementById("hub-install-tip");
+          if (tip) tip.classList.add("hidden");
+        }
+      } catch (_) {}
+
+      // Bind Hub Theme & Font toggles
+      var root = document.documentElement;
+      function syncToggles() {
+        var isLight = root.getAttribute("data-standalone-theme") === "light";
+        var dBtn = document.getElementById("hub-theme-dark");
+        var lBtn = document.getElementById("hub-theme-light");
+        if (dBtn) { dBtn.classList.toggle("active", !isLight); dBtn.setAttribute("aria-pressed", String(!isLight)); }
+        if (lBtn) { lBtn.classList.toggle("active", isLight); lBtn.setAttribute("aria-pressed", String(isLight)); }
+        var isSerif = root.getAttribute("data-reading-font") === "serif";
+        var sBtn = document.getElementById("hub-font-sans");
+        var fBtn = document.getElementById("hub-font-serif");
+        if (sBtn) { sBtn.classList.toggle("active", !isSerif); sBtn.setAttribute("aria-pressed", String(!isSerif)); }
+        if (fBtn) { fBtn.classList.toggle("active", isSerif); fBtn.setAttribute("aria-pressed", String(isSerif)); }
+      }
+      function setTheme(mode) {
+        root.setAttribute("data-standalone-theme", mode);
+        root.classList.toggle("light", mode === "light");
+        root.classList.toggle("dark", mode === "dark");
+        if (window.PE_PWA) window.PE_PWA.persistTheme(mode);
+        syncToggles();
+      }
+      function setFont(font) {
+        root.setAttribute("data-reading-font", font);
+        if (window.PE_PWA) window.PE_PWA.persistFont(font);
+        syncToggles();
+      }
+      document.getElementById("hub-theme-dark").addEventListener("click", function () { setTheme("dark"); });
+      document.getElementById("hub-theme-light").addEventListener("click", function () { setTheme("light"); });
+      document.getElementById("hub-font-sans").addEventListener("click", function () { setFont("sans"); });
+      document.getElementById("hub-font-serif").addEventListener("click", function () { setFont("serif"); });
+      syncToggles();
+
+      // Render Suite Stats & App Cards dynamically from registry
+      var totalSolved = 0;
+      var totalLessons = 0;
+      var totalCanvases = 0;
+      var grid = document.getElementById("hub-app-grid");
+
+      function countModuleSolved(solvedSet, modIdx) {
+        var n = 0;
+        solvedSet.forEach(function (k) {
+          if (typeof k === "string" && k.indexOf(modIdx + "-") === 0) n++;
+        });
+        return n;
+      }
+
+      function buildLocationUrl(app, loc) {
+        if (!loc || typeof loc.mod !== "number") return "./" + app.entry;
+        var modNum = loc.mod + (app.moduleOffset || 1);
+        if (typeof loc.lesson === "number") {
+          return "./" + app.entry + "#m" + modNum + "-l" + (loc.lesson + 1);
+        }
+        return "./" + app.entry + "#m" + modNum;
+      }
+
+      function describeLocation(app, loc) {
+        if (!loc || typeof loc.mod !== "number") return null;
+        var mod = app.modules[loc.mod];
+        if (!mod) return null;
+        if (typeof loc.lesson === "number" && mod.lessons && mod.lessons[loc.lesson]) {
+          return mod.code + " · L" + (loc.lesson + 1) + " — " + mod.lessons[loc.lesson];
+        }
+        return mod.code + " — " + mod.title + " (Overview)";
+      }
+
+      var resumeCandidate = null;
+      var lastAppId = null;
+      try { lastAppId = localStorage.getItem("pe-pwa-last-app"); } catch (_) {}
+
+      cfg.apps.forEach(function (app) {
+        var solved = cfg.readSolvedCount(app);
+        var loc = cfg.readLocation(app);
+        totalSolved += solved.size;
+        totalLessons += app.lessonsCount;
+        totalCanvases += app.canvasesCount;
+
+        if (app.id === lastAppId && loc) {
+          resumeCandidate = { app: app, loc: loc };
+        } else if (!resumeCandidate && loc) {
+          resumeCandidate = { app: app, loc: loc };
+        }
+
+        var pct = Math.min(100, Math.round((solved.size / Math.max(1, app.lessonsCount)) * 100));
+        var resumeHref = buildLocationUrl(app, loc);
+        var locLabel = describeLocation(app, loc);
+
+        var card = document.createElement("article");
+        card.className = "hub-app-card";
+
+        var modChipsHtml = app.modules
+          .map(function (m, idx) {
+            var mSolved = countModuleSolved(solved, idx);
+            var isDone = mSolved >= 6;
+            return (
+              '<a class="hub-mod-chip" href="./' + app.entry + m.hash + '">' +
+              '  <div class="hub-mod-chip-top">' +
+              '    <span class="hub-mod-code">' + m.code + '</span>' +
+              '    <span class="hub-mod-count' + (isDone ? " done" : "") + '">' + mSolved + '/6</span>' +
+              '  </div>' +
+              '  <span class="hub-mod-title">' + m.title + '</span>' +
+              '  <span class="hub-mod-topics">' + m.topics + '</span>' +
+              '</a>'
+            );
+          })
+          .join("");
+
+        card.innerHTML =
+          '<div class="hub-app-head">' +
+          '  <span class="m3-part-pill">' + app.partBadge + '</span>' +
+          '  <span class="badge-chip m3-mono text-[var(--muted-foreground)]">' + solved.size + ' / ' + app.lessonsCount + ' Quiz</span>' +
+          '</div>' +
+          '<div class="space-y-1.5">' +
+          '  <h3 class="hub-app-title">' + app.title + '</h3>' +
+          '  <p class="hub-app-desc">' + app.description + '</p>' +
+          '</div>' +
+          '<div class="hub-app-meta">' +
+          '  <span class="hub-meta-chip">' + app.modulesCount + ' Modules</span>' +
+          '  <span class="hub-meta-chip">' + app.lessonsCount + ' Lessons</span>' +
+          '  <span class="hub-meta-chip">' + app.canvasesCount + ' Canvases</span>' +
+          '</div>' +
+          '<div class="hub-progress-wrap">' +
+          '  <div class="hub-progress-row">' +
+          '    <span>Quiz Mastery</span>' +
+          '    <span class="font-mono font-semibold text-[var(--foreground)]">' + pct + '%</span>' +
+          '  </div>' +
+          '  <div class="hub-progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
+          '    <div class="hub-progress-fill" style="width:' + Math.max(pct, solved.size > 0 ? 4 : 0) + '%;"></div>' +
+          '  </div>' +
+          '</div>' +
+          '<div class="hub-mod-chips">' + modChipsHtml + '</div>' +
+          '<div class="hub-card-actions">' +
+          '  <a class="hub-launch-btn" href="' + resumeHref + '">' + (locLabel ? "Resume " + app.shortLabel : "Open " + app.shortLabel) + '</a>' +
+          '  <a class="hub-secondary-link" href="./' + app.entry + '">Overview</a>' +
+          '</div>';
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById("stat-quizzes").textContent = totalSolved + " / " + totalLessons;
+      document.getElementById("stat-lessons").textContent = String(totalLessons);
+      document.getElementById("stat-canvases").textContent = String(totalCanvases);
+      document.getElementById("stat-apps").textContent = String(cfg.apps.length);
+
+      if (resumeCandidate) {
+        var sec = document.getElementById("hub-resume");
+        var rTitle = document.getElementById("hub-resume-title");
+        var rSub = document.getElementById("hub-resume-sub");
+        var rLink = document.getElementById("hub-resume-link");
+        var desc = describeLocation(resumeCandidate.app, resumeCandidate.loc);
+        rTitle.textContent = resumeCandidate.app.shortLabel + " — " + (desc || resumeCandidate.app.title);
+        rSub.textContent = resumeCandidate.app.title;
+        rLink.href = buildLocationUrl(resumeCandidate.app, resumeCandidate.loc);
+        sec.classList.remove("hidden");
+      }
+    })();
+  </script>
+</body>
+</html>

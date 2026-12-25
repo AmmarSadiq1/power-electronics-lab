@@ -1,0 +1,149 @@
+/* High-Clarity Antigravity-Matched Palettes & Cross-Platform Typography
+ * Zero external CDN dependencies — paired with shared/fonts.css.
+ */
+
+:root,
+html[data-standalone-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b0e14;
+  --content: #121722;
+  --card: #171d29;
+  --sidebar: #1c2434;
+  --m3-surface-high: #1f2738;
+  --m3-surface-highest: #2b354a;
+  --border: #414e68;
+  --card-border: #2c364b;
+  --m3-outline: #7c8aa6;
+  --foreground: #f3f6fc;
+  --muted-foreground: #b8c4da;
+  --placeholder: #7c8aa6;
+  --code-foreground: #e2eaff;
+  --primary: #6ea8ff;
+  --primary-foreground: #051733;
+  --m3-primary-container: #123166;
+  --m3-on-primary-container: #e3eeff;
+  --secondary: #222c40;
+  --secondary-foreground: #e6eefc;
+  --accent: #093e4a;
+  --m3-tertiary: #5eead4;
+  --m3-tertiary-container: #0b3c46;
+  --m3-on-tertiary-container: #d2fbf5;
+  --link: #7cb8ff;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #fb7185;
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #fb7185;
+  --chart-5: #38bdf8;
+  --chart-6: #4ade80;
+  --m3-elev-1: 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --m3-elev-2: 0 8px 20px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+html[data-standalone-theme="light"] {
+  color-scheme: light;
+  --background: #eef2f8;
+  --content: #f5f7fc;
+  --card: #ffffff;
+  --sidebar: #e3e9f4;
+  --m3-surface-high: #dde4f0;
+  --m3-surface-highest: #d2dbe9;
+  --border: #94a3b8;
+  --card-border: #cbd5e1;
+  --m3-outline: #64748b;
+  --foreground: #0f172a;
+  --muted-foreground: #334155;
+  --placeholder: #64748b;
+  --code-foreground: #0f172a;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --m3-primary-container: #dbeafe;
+  --m3-on-primary-container: #0c2359;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0f172a;
+  --accent: #ccfbf1;
+  --m3-tertiary: #0f766e;
+  --m3-tertiary-container: #ccfbf1;
+  --m3-on-tertiary-container: #042f2e;
+  --link: #1d4ed8;
+  --success: #15803d;
+  --warning: #b45309;
+  --error: #be123c;
+  --chart-1: #1d4ed8;
+  --chart-2: #0f766e;
+  --chart-3: #b45309;
+  --chart-4: #be123c;
+  --chart-5: #0369a1;
+  --chart-6: #15803d;
+  --m3-elev-1: 0 1px 3px rgba(15, 23, 42, 0.09), 0 1px 2px rgba(15, 23, 42, 0.06);
+  --m3-elev-2: 0 6px 16px rgba(15, 23, 42, 0.12), 0 2px 4px rgba(15, 23, 42, 0.08);
+  --btn-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+/* Bundled cross-platform academic typography stacks */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  --font-display: "Inter", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Liberation Sans", sans-serif;
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Liberation Sans", sans-serif;
+  --font-serif: "Source Serif 4", "Charter", "Bitstream Charter", Georgia, Cambria, "Liberation Serif", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --font-reading: var(--font-sans);
+}
+
+html[data-reading-font="serif"] {
+  --font-reading: var(--font-serif);
+}
+
+html[data-text-scale="large"] {
+  font-size: 17.5px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Prevent white-on-dark haloing while keeping dark-on-light strokes crisp on Android Chrome */
+html[data-standalone-theme="dark"],
+html[data-standalone-theme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-standalone-theme="light"],
+html[data-standalone-theme="light"] body {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+body {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Slight boost in reading comfort when A+ scale is enabled */
+html[data-text-scale="large"] .m3-body-lg { font-size: 1.04rem; }
+html[data-text-scale="large"] .m3-body { font-size: 0.98rem; }
+html[data-text-scale="large"] .m3-concept-card p { font-size: 0.98rem; }
+html[data-text-scale="large"] .m3-try-box p { font-size: 0.98rem; }
+html[data-text-scale="large"] .quiz-opt { font-size: 0.98rem; }
+
+/* Clear visual cue for external PDF/IEEE links when browsing offline */
+html[data-offline="1"] a.m3-res-link::after {
+  content: " (offline)";
+  opacity: 0.78;
+  font-weight: 500;
+}
