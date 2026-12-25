@@ -36,11 +36,12 @@
       } catch (_) {}
       root.setAttribute("data-reading-font", savedFont || "sans");
 
-      var savedScale = null;
+      var savedScale = "large";
       try {
-        if (localStorage.getItem("pe-pwa-scale") === "large") savedScale = "large";
+        var sc = localStorage.getItem("pe-pwa-scale");
+        if (sc === "normal" || sc === "large") savedScale = sc;
       } catch (_) {}
-      root.setAttribute("data-text-scale", savedScale || "normal");
+      root.setAttribute("data-text-scale", savedScale);
 
       var mode = null;
       try {
@@ -91,15 +92,6 @@
               <span>Light</span>
             </button>
           </div>
-          <div role="group" aria-label="Reading typeface" class="theme-switch">
-            <button id="hub-font-sans" type="button" class="theme-switch-btn active" aria-pressed="true" title="Use Sans-serif reading font">
-              <span>Sans</span>
-            </button>
-            <button id="hub-font-serif" type="button" class="theme-switch-btn" aria-pressed="false" title="Use Textbook Serif reading font">
-              <span class="font-serif-preview">Serif</span>
-            </button>
-          </div>
-          <button type="button" class="pwa-scale-btn" data-pwa-scale-toggle aria-pressed="false" title="Increase reading text size">A</button>
           <span class="pwa-status-pill" data-pwa-status data-state="caching" role="status" aria-live="polite"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Caching…</span></span>
           <button type="button" class="pwa-install-btn hidden" data-pwa-install>Install App</button>
         </div>
@@ -182,7 +174,7 @@
         }
       } catch (_) {}
 
-      // Bind Hub Theme & Font toggles
+      // Bind Hub Theme toggles
       var root = document.documentElement;
       function syncToggles() {
         var isLight = root.getAttribute("data-standalone-theme") === "light";
@@ -190,11 +182,6 @@
         var lBtn = document.getElementById("hub-theme-light");
         if (dBtn) { dBtn.classList.toggle("active", !isLight); dBtn.setAttribute("aria-pressed", String(!isLight)); }
         if (lBtn) { lBtn.classList.toggle("active", isLight); lBtn.setAttribute("aria-pressed", String(isLight)); }
-        var isSerif = root.getAttribute("data-reading-font") === "serif";
-        var sBtn = document.getElementById("hub-font-sans");
-        var fBtn = document.getElementById("hub-font-serif");
-        if (sBtn) { sBtn.classList.toggle("active", !isSerif); sBtn.setAttribute("aria-pressed", String(!isSerif)); }
-        if (fBtn) { fBtn.classList.toggle("active", isSerif); fBtn.setAttribute("aria-pressed", String(isSerif)); }
       }
       function setTheme(mode) {
         root.setAttribute("data-standalone-theme", mode);
@@ -203,15 +190,8 @@
         if (window.PE_PWA) window.PE_PWA.persistTheme(mode);
         syncToggles();
       }
-      function setFont(font) {
-        root.setAttribute("data-reading-font", font);
-        if (window.PE_PWA) window.PE_PWA.persistFont(font);
-        syncToggles();
-      }
       document.getElementById("hub-theme-dark").addEventListener("click", function () { setTheme("dark"); });
       document.getElementById("hub-theme-light").addEventListener("click", function () { setTheme("light"); });
-      document.getElementById("hub-font-sans").addEventListener("click", function () { setFont("sans"); });
-      document.getElementById("hub-font-serif").addEventListener("click", function () { setFont("serif"); });
       syncToggles();
 
       // Render Suite Stats & App Cards dynamically from registry

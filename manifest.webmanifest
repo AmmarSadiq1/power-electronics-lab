@@ -3,10 +3,12 @@
   "name": "Power Electronics & DAB Lab",
   "short_name": "PE & DAB Lab",
   "description": "Offline-first interactive Power Electronics & Dual Active Bridge (DAB) lab suite covering MOSFET physics, soft switching, 1-phase/3-phase DAB, Matrix DAB, and hardware sizing.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
+  "launch_handler": {
+    "client_mode": ["focus-existing", "auto"]
+  },
   "background_color": "#0b0e14",
   "theme_color": "#0b0e14",
   "categories": ["education", "utilities"],
@@ -28,12 +30,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "./assets/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "shortcuts": [

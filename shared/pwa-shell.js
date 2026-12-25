@@ -71,7 +71,7 @@
   }
 
   function getPreferredScale() {
-    return safeGet(SCALE_KEY) === "large" ? "large" : "normal";
+    return safeGet(SCALE_KEY) === "normal" ? "normal" : "large";
   }
 
   function updateMetaThemeColor(mode) {
@@ -175,6 +175,7 @@
   let swState = "caching"; // "caching" | "ready" | "offline" | "unsupported"
   let deferredInstallPrompt = null;
   let reloadingForSw = false;
+  let userRequestedUpdate = false;
 
   function updateStatusUI() {
     const online = syncOfflineAttr();
@@ -188,7 +189,12 @@
     document.querySelectorAll("[data-pwa-status]").forEach((el) => {
       el.setAttribute("data-state", effective);
       const txt = el.querySelector(".pwa-status-text");
-      if (txt) txt.textContent = labels[effective] || "Ready";
+      if (txt) {
+        txt.textContent =
+          effective === "offline" && el.classList.contains("pwa-offline-pill")
+            ? "Offline"
+            : labels[effective] || "Ready";
+      }
       el.title = labels[effective] || "Ready";
     });
   }
@@ -233,6 +239,7 @@
     const dismissBtn = toast.querySelector("#pwa-update-dismiss");
     if (reloadBtn) {
       reloadBtn.onclick = () => {
+        userRequestedUpdate = true;
         reloadBtn.disabled = true;
         reloadBtn.textContent = "Updating…";
         try { worker.postMessage({ type: "SKIP_WAITING" }); } catch (_) { window.location.reload(); }
@@ -305,13 +312,14 @@
       '        <div class="pwa-menu-row">' +
       '          <span class="pwa-menu-label">Text Size</span>' +
       '          <div role="group" aria-label="Text size" class="theme-switch">' +
-      '            <button type="button" class="theme-switch-btn" data-pwa-set-scale="normal" aria-pressed="true">A</button>' +
-      '            <button type="button" class="theme-switch-btn" data-pwa-set-scale="large" aria-pressed="false">A+</button>' +
+      '            <button type="button" class="theme-switch-btn active" data-pwa-set-scale="large" aria-pressed="true">A+</button>' +
+      '            <button type="button" class="theme-switch-btn" data-pwa-set-scale="normal" aria-pressed="false">A</button>' +
       '          </div>' +
       '        </div>' +
+      '        <div class="pwa-menu-status" data-pwa-status data-state="caching" role="status" aria-live="polite"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Caching…</span></div>' +
       '      </div>' +
       '    </div>' +
-      '    <span class="pwa-status-pill" data-pwa-status data-state="caching" role="status" aria-live="polite"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Caching…</span></span>' +
+      '    <span class="pwa-status-pill pwa-offline-pill" data-pwa-status data-state="caching" role="status" aria-live="polite"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Offline</span></span>' +
       '    <button type="button" class="pwa-install-btn hidden" data-pwa-install>Install</button>' +
       "  </div>" +
       "</div>";
@@ -406,11 +414,9 @@
     const swUrl = new URL("sw.js", scopeUrl).href;
 
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (reloadingForSw) return;
-      if (window.__peSwHadController) {
-        reloadingForSw = true;
-        window.location.reload();
-      }
+      if (reloadingForSw || !userRequestedUpdate) return;
+      reloadingForSw = true;
+      window.location.reload();
     });
     window.__peSwHadController = !!navigator.serviceWorker.controller;
 

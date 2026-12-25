@@ -112,11 +112,12 @@ HEAD_BOOTSTRAP = """  <script>
       } catch (_) {}
       root.setAttribute("data-reading-font", savedFont || "sans");
 
-      var savedScale = null;
+      var savedScale = "large";
       try {
-        if (localStorage.getItem("pe-pwa-scale") === "large") savedScale = "large";
+        var sc = localStorage.getItem("pe-pwa-scale");
+        if (sc === "normal" || sc === "large") savedScale = sc;
       } catch (_) {}
-      root.setAttribute("data-text-scale", savedScale || "normal");
+      root.setAttribute("data-text-scale", savedScale);
 
       var mode = null;
       try {
@@ -341,7 +342,7 @@ self.addEventListener("install", (event) => {{
     caches.open(CACHE_NAME).then(async (cache) => {{
       const reqs = PRECACHE_URLS.map((u) => new Request(toAbsolute(u), {{ cache: "reload" }}));
       await cache.addAll(reqs);
-    }}).then(() => self.skipWaiting())
+    }})
   );
 }});
 

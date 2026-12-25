@@ -1505,6 +1505,9 @@ h1, h2, h3, h4, p { margin: 0; }
   background: var(--muted-foreground);
   flex-shrink: 0;
 }
+.pwa-status-text {
+  display: inline;
+}
 .pwa-status-pill[data-state="ready"] {
   border-color: color-mix(in srgb, var(--success) 48%, transparent);
   color: var(--success);
@@ -1535,12 +1538,40 @@ h1, h2, h3, h4, p { margin: 0; }
   .pwa-app-pill {
     padding: 4px 10px;
   }
-  .pwa-status-pill .pwa-status-text {
-    display: none;
-  }
-  .pwa-status-pill {
-    padding: 2px 7px;
-  }
+}
+/* Inside sub-app topbars, keep chrome clean when online and only surface explicit "Offline" pill when offline */
+.pwa-offline-pill {
+  display: none;
+}
+.pwa-offline-pill[data-state="offline"] {
+  display: inline-flex;
+}
+/* Clearly labeled offline status row inside the Aa Display Settings popover */
+.pwa-menu-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--m3-outline-variant);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.pwa-menu-status[data-state="ready"] {
+  color: var(--success);
+}
+.pwa-menu-status[data-state="ready"] .pwa-status-dot {
+  background: var(--success);
+}
+.pwa-menu-status[data-state="offline"] {
+  color: var(--warning);
+}
+.pwa-menu-status[data-state="offline"] .pwa-status-dot {
+  background: var(--warning);
+}
+.pwa-menu-status[data-state="caching"] .pwa-status-dot {
+  background: var(--primary);
 }
 .pwa-install-btn {
   display: inline-flex;
@@ -2097,5 +2128,11 @@ h1, h2, h3, h4, p { margin: 0; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
