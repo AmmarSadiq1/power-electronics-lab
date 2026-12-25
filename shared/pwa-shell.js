@@ -2,7 +2,8 @@
  * - Redirects accidental HTTP visits on ammars.me / github.io to HTTPS
  * - Keeps Dark/Light theme, Sans/Serif reading font, and A/A+ text scale synced across Hub & all apps
  * - Updates <meta name="theme-color"> dynamically
- * - Mounts the Top App Switcher Bar inside every sub-app
+ * - Mounts the Top App Switcher Bar with unified "Aa" Display Settings menu inside every sub-app
+ * - Wires WAI-ARIA tablist arrow-key navigation across module/lesson tabs
  * - Registers the versioned offline-first Service Worker and handles update reload prompt
  * - Triggers crisp canvas redraw after self-hosted fonts finish loading
  */
@@ -97,6 +98,29 @@
     for (const k of FONT_KEYS.legacy) safeSet(k, next);
   }
 
+  function syncDisplayMenuUI() {
+    const root = document.documentElement;
+    const theme = root.getAttribute("data-standalone-theme") === "light" ? "light" : "dark";
+    const font = root.getAttribute("data-reading-font") === "serif" ? "serif" : "sans";
+    const scale = root.getAttribute("data-text-scale") === "large" ? "large" : "normal";
+
+    document.querySelectorAll("[data-pwa-set-theme]").forEach((btn) => {
+      const active = btn.getAttribute("data-pwa-set-theme") === theme;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.querySelectorAll("[data-pwa-set-font]").forEach((btn) => {
+      const active = btn.getAttribute("data-pwa-set-font") === font;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.querySelectorAll("[data-pwa-set-scale]").forEach((btn) => {
+      const active = btn.getAttribute("data-pwa-set-scale") === scale;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
   function applyScale(scale, persist) {
     const next = scale === "large" ? "large" : "normal";
     document.documentElement.setAttribute("data-text-scale", next);
@@ -108,8 +132,37 @@
       btn.textContent = active ? "A+" : "A";
       btn.title = active ? "Switch to standard text size" : "Increase reading text size";
     });
+    syncDisplayMenuUI();
     // Reflow any canvases inside the lab smoothly
     try { window.dispatchEvent(new Event("resize")); } catch (_) {}
+  }
+
+  function applyThemeChoice(mode) {
+    const next = mode === "light" ? "light" : "dark";
+    const appBtn = document.getElementById(next === "light" ? "theme-btn-light" : "theme-btn-dark");
+    if (appBtn) {
+      appBtn.click();
+    } else {
+      const root = document.documentElement;
+      root.setAttribute("data-standalone-theme", next);
+      root.classList.toggle("light", next === "light");
+      root.classList.toggle("dark", next === "dark");
+      persistTheme(next);
+      try { window.dispatchEvent(new Event("themechange")); } catch (_) {}
+    }
+    syncDisplayMenuUI();
+  }
+
+  function applyFontChoice(font) {
+    const next = font === "serif" ? "serif" : "sans";
+    const appBtn = document.getElementById(next === "serif" ? "font-btn-serif" : "font-btn-sans");
+    if (appBtn) {
+      appBtn.click();
+    } else {
+      document.documentElement.setAttribute("data-reading-font", next);
+      persistFont(next);
+    }
+    syncDisplayMenuUI();
   }
 
   function syncOfflineAttr() {
@@ -232,13 +285,105 @@
       "    </div>" +
       "  </div>" +
       '  <div class="pwa-topbar-right">' +
-      '    <button type="button" class="pwa-scale-btn" data-pwa-scale-toggle aria-pressed="false" title="Increase reading text size">A</button>' +
-      '    <span class="pwa-status-pill" data-pwa-status data-state="caching"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Caching…</span></span>' +
+      '    <div class="pwa-display-wrap">' +
+      '      <button type="button" id="pwa-display-btn" class="pwa-display-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pwa-display-menu" title="Display settings (Theme, Font, Text Size)">Aa</button>' +
+      '      <div id="pwa-display-menu" class="pwa-display-menu hidden" role="region" aria-label="Display settings">' +
+      '        <div class="pwa-menu-row">' +
+      '          <span class="pwa-menu-label">Theme</span>' +
+      '          <div role="group" aria-label="Color theme" class="theme-switch">' +
+      '            <button type="button" class="theme-switch-btn" data-pwa-set-theme="dark" aria-pressed="true">Dark</button>' +
+      '            <button type="button" class="theme-switch-btn" data-pwa-set-theme="light" aria-pressed="false">Light</button>' +
+      '          </div>' +
+      '        </div>' +
+      '        <div class="pwa-menu-row">' +
+      '          <span class="pwa-menu-label">Font</span>' +
+      '          <div role="group" aria-label="Reading typeface" class="theme-switch">' +
+      '            <button type="button" class="theme-switch-btn" data-pwa-set-font="sans" aria-pressed="true">Sans</button>' +
+      '            <button type="button" class="theme-switch-btn" data-pwa-set-font="serif" aria-pressed="false"><span class="font-serif-preview">Serif</span></button>' +
+      '          </div>' +
+      '        </div>' +
+      '        <div class="pwa-menu-row">' +
+      '          <span class="pwa-menu-label">Text Size</span>' +
+      '          <div role="group" aria-label="Text size" class="theme-switch">' +
+      '            <button type="button" class="theme-switch-btn" data-pwa-set-scale="normal" aria-pressed="true">A</button>' +
+      '            <button type="button" class="theme-switch-btn" data-pwa-set-scale="large" aria-pressed="false">A+</button>' +
+      '          </div>' +
+      '        </div>' +
+      '      </div>' +
+      '    </div>' +
+      '    <span class="pwa-status-pill" data-pwa-status data-state="caching" role="status" aria-live="polite"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Caching…</span></span>' +
       '    <button type="button" class="pwa-install-btn hidden" data-pwa-install>Install</button>' +
       "  </div>" +
       "</div>";
 
-    document.body.insertBefore(bar, document.body.firstChild);
+    // Insert right after skip-link if present so skip-link stays first focus stop
+    const skip = document.querySelector("body > .skip-link");
+    if (skip && skip.nextSibling) {
+      document.body.insertBefore(bar, skip.nextSibling);
+    } else if (skip) {
+      document.body.appendChild(bar);
+    } else {
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+
+    const dispBtn = document.getElementById("pwa-display-btn");
+    const dispMenu = document.getElementById("pwa-display-menu");
+    const dispWrap = bar.querySelector(".pwa-display-wrap");
+    function setMenuOpen(open) {
+      if (!dispBtn || !dispMenu) return;
+      dispMenu.classList.toggle("hidden", !open);
+      dispBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (dispBtn && dispMenu) {
+      dispBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        syncDisplayMenuUI();
+        setMenuOpen(dispBtn.getAttribute("aria-expanded") !== "true");
+      });
+      document.addEventListener("click", (e) => {
+        if (e.isTrusted && dispWrap && !dispWrap.contains(e.target)) setMenuOpen(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && dispBtn.getAttribute("aria-expanded") === "true") {
+          setMenuOpen(false);
+          dispBtn.focus();
+        }
+      });
+      dispMenu.querySelectorAll("[data-pwa-set-theme]").forEach((b) => {
+        b.addEventListener("click", () => applyThemeChoice(b.getAttribute("data-pwa-set-theme")));
+      });
+      dispMenu.querySelectorAll("[data-pwa-set-font]").forEach((b) => {
+        b.addEventListener("click", () => applyFontChoice(b.getAttribute("data-pwa-set-font")));
+      });
+      dispMenu.querySelectorAll("[data-pwa-set-scale]").forEach((b) => {
+        b.addEventListener("click", () => applyScale(b.getAttribute("data-pwa-set-scale"), true));
+      });
+    }
+  }
+
+  function wireTablistKeyboard() {
+    document.addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      const target = e.target;
+      if (!target || target.getAttribute("role") !== "tab") return;
+      const tablist = target.closest('[role="tablist"]');
+      if (!tablist) return;
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]:not([disabled])')).filter(
+        (el) => el.offsetParent !== null
+      );
+      if (tabs.length < 2) return;
+      const idx = tabs.indexOf(target);
+      if (idx === -1) return;
+      e.preventDefault();
+      let nextIdx = idx;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      const next = tabs[nextIdx];
+      next.focus();
+      next.click();
+    });
   }
 
   function registerSW(rootRel) {
@@ -339,21 +484,28 @@
       btn.addEventListener("click", triggerInstall);
     });
 
-    // Observe theme & font attribute changes made by sub-apps' own toggles
+    // Observe theme, font & text scale attribute changes made by sub-apps' own toggles
     new MutationObserver((muts) => {
+      let changed = false;
       for (const m of muts) {
         if (m.attributeName === "data-standalone-theme") {
           const mode = root.getAttribute("data-standalone-theme");
-          if (mode === "light" || mode === "dark") persistTheme(mode);
+          if (mode === "light" || mode === "dark") { persistTheme(mode); changed = true; }
         } else if (m.attributeName === "data-reading-font") {
           const f = root.getAttribute("data-reading-font");
-          if (f === "sans" || f === "serif") persistFont(f);
+          if (f === "sans" || f === "serif") { persistFont(f); changed = true; }
+        } else if (m.attributeName === "data-text-scale") {
+          changed = true;
         }
       }
+      if (changed) syncDisplayMenuUI();
     }).observe(root, {
       attributes: true,
-      attributeFilter: ["data-standalone-theme", "data-reading-font"]
+      attributeFilter: ["data-standalone-theme", "data-reading-font", "data-text-scale"]
     });
+
+    // Keyboard navigation for WAI-ARIA tablists
+    wireTablistKeyboard();
 
     // Sync offline/online badges
     window.addEventListener("online", updateStatusUI);

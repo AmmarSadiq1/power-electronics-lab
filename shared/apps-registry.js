@@ -189,7 +189,7 @@
   }
 
   window.PE_PWA_CONFIG = {
-    version: "1.0.0",
+    version: "1.1.0",
     suiteName: "Power Electronics & DAB Lab",
     apps,
     resolveFromRoot,

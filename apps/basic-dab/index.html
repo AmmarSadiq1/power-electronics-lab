@@ -65,6 +65,7 @@
   </script>
 </head>
 <body data-pwa-app="basic-dab" data-pwa-root="../../" class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="lab-shell max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
     <!-- Global Header -->
     <header class="m3-header space-y-3">
@@ -74,6 +75,7 @@
           <p id="app-subtitle" class="m3-body">Module 1 of 4 &bull; Anatomy of a Power Semiconductor Switch &bull; Vishay IRFP460, Infineon CFD7 &amp; Wolfspeed SiC &rarr; Road to ZVS &amp; DAB</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs text-[var(--muted-foreground)]">
+          <div class="m3-header-controls flex flex-wrap items-center gap-2">
           <div role="group" aria-label="Color theme" class="theme-switch">
             <button id="theme-btn-dark" type="button" class="theme-switch-btn" aria-pressed="true" title="Switch to Dark theme">
               <svg class="w-3.5 h-3.5 shrink-0" width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" /></svg>
@@ -92,6 +94,7 @@
               <span class="font-serif-preview">Serif</span>
             </button>
           </div>
+          </div>
           <span id="lesson-progress-label" class="badge-chip m3-mono text-[var(--muted-foreground)]">Module 1 / 4 &bull; Overview</span>
         </div>
       </div>
@@ -102,8 +105,8 @@
       </div>
 
       <!-- Desktop 4-Module Switcher (>= 640px) -->
-      <nav id="module-nav" aria-label="Course modules" class="m3-mod-grid">
-        <button id="mod-tab-0" type="button" data-mod="0" class="m3-mod-tab active" aria-current="true">
+      <nav id="module-nav" role="tablist" aria-label="Course modules" class="m3-mod-grid">
+        <button id="mod-tab-0" type="button" role="tab" aria-selected="true" tabindex="0" data-mod="0" class="m3-mod-tab active" aria-current="true">
           <span class="m3-mod-top">
             <span class="m3-mod-code">M1</span>
             <span id="mod-badge-0" class="m3-mod-badge">6 lessons</span>
@@ -111,7 +114,7 @@
           <span class="m3-mod-title">MOSFET Switch</span>
           <span class="m3-mod-topics">VDMOS &middot; Miller &middot; 4-Quad</span>
         </button>
-        <button id="mod-tab-1" type="button" data-mod="1" class="m3-mod-tab">
+        <button id="mod-tab-1" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="1" class="m3-mod-tab">
           <span class="m3-mod-top">
             <span class="m3-mod-code">M2</span>
             <span id="mod-badge-1" class="m3-mod-badge">6 lessons</span>
@@ -119,7 +122,7 @@
           <span class="m3-mod-title">Half-Bridge &amp; Drive</span>
           <span class="m3-mod-topics">Dead-Time &middot; Boot &middot; Loop</span>
         </button>
-        <button id="mod-tab-2" type="button" data-mod="2" class="m3-mod-tab">
+        <button id="mod-tab-2" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="2" class="m3-mod-tab">
           <span class="m3-mod-top">
             <span class="m3-mod-code">M3</span>
             <span id="mod-badge-2" class="m3-mod-badge">6 lessons</span>
@@ -127,7 +130,7 @@
           <span class="m3-mod-title">Soft Switching</span>
           <span class="m3-mod-topics">ZVS &middot; ZCS &middot; LLC &middot; PSFB</span>
         </button>
-        <button id="mod-tab-3" type="button" data-mod="3" class="m3-mod-tab">
+        <button id="mod-tab-3" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="3" class="m3-mod-tab">
           <span class="m3-mod-top">
             <span class="m3-mod-code">M4</span>
             <span id="mod-badge-3" class="m3-mod-badge">6 lessons</span>
@@ -138,37 +141,37 @@
       </nav>
 
       <!-- Desktop Per-Module 6-Lesson Tab Strips (>= 640px) -->
-      <nav id="tabs-mod-0" aria-label="M1 Lessons" class="m3-lesson-strip">
-        <button id="desk-tab-0-0" type="button" data-mod="0" data-lesson="0" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-0" class="m3-step-num">1</span><span>VDMOS Anatomy</span></button>
-        <button id="desk-tab-0-1" type="button" data-mod="0" data-lesson="1" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-1" class="m3-step-num">2</span><span>Switch Regions</span></button>
-        <button id="desk-tab-0-2" type="button" data-mod="0" data-lesson="2" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-2" class="m3-step-num">3</span><span>Parasitics &amp; Diode</span></button>
-        <button id="desk-tab-0-3" type="button" data-mod="0" data-lesson="3" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-3" class="m3-step-num">4</span><span>Miller Plateau</span></button>
-        <button id="desk-tab-0-4" type="button" data-mod="0" data-lesson="4" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-4" class="m3-step-num">5</span><span>Losses &amp; Thermal</span></button>
-        <button id="desk-tab-0-5" type="button" data-mod="0" data-lesson="5" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-5" class="m3-step-num">6</span><span>4-Quadrant Switches</span></button>
+      <nav id="tabs-mod-0" role="tablist" aria-label="M1 Lessons" class="m3-lesson-strip">
+        <button id="desk-tab-0-0" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="0" data-lesson="0" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-0" class="m3-step-num">1</span><span>VDMOS Anatomy</span></button>
+        <button id="desk-tab-0-1" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="0" data-lesson="1" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-1" class="m3-step-num">2</span><span>Switch Regions</span></button>
+        <button id="desk-tab-0-2" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="0" data-lesson="2" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-2" class="m3-step-num">3</span><span>Parasitics &amp; Diode</span></button>
+        <button id="desk-tab-0-3" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="0" data-lesson="3" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-3" class="m3-step-num">4</span><span>Miller Plateau</span></button>
+        <button id="desk-tab-0-4" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="0" data-lesson="4" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-4" class="m3-step-num">5</span><span>Losses &amp; Thermal</span></button>
+        <button id="desk-tab-0-5" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="0" data-lesson="5" class="ctrl-btn m3-lesson-tab"><span id="desk-num-0-5" class="m3-step-num">6</span><span>4-Quadrant Switches</span></button>
       </nav>
-      <nav id="tabs-mod-1" aria-label="M2 Lessons" class="m3-lesson-strip hidden">
-        <button id="desk-tab-1-0" type="button" data-mod="1" data-lesson="0" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-0" class="m3-step-num">1</span><span>Half-Bridge Leg</span></button>
-        <button id="desk-tab-1-1" type="button" data-mod="1" data-lesson="1" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-1" class="m3-step-num">2</span><span>Dead-Time &amp; Shoot</span></button>
-        <button id="desk-tab-1-2" type="button" data-mod="1" data-lesson="2" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-2" class="m3-step-num">3</span><span>C<sub>oss</sub> Charge Share</span></button>
-        <button id="desk-tab-1-3" type="button" data-mod="1" data-lesson="3" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-3" class="m3-step-num">4</span><span>Miller Turn-On</span></button>
-        <button id="desk-tab-1-4" type="button" data-mod="1" data-lesson="4" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-4" class="m3-step-num">5</span><span>Bootstrap Drive</span></button>
-        <button id="desk-tab-1-5" type="button" data-mod="1" data-lesson="5" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-5" class="m3-step-num">6</span><span>Loop &amp; Kelvin Pin</span></button>
+      <nav id="tabs-mod-1" role="tablist" aria-label="M2 Lessons" class="m3-lesson-strip hidden">
+        <button id="desk-tab-1-0" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="1" data-lesson="0" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-0" class="m3-step-num">1</span><span>Half-Bridge Leg</span></button>
+        <button id="desk-tab-1-1" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="1" data-lesson="1" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-1" class="m3-step-num">2</span><span>Dead-Time &amp; Shoot</span></button>
+        <button id="desk-tab-1-2" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="1" data-lesson="2" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-2" class="m3-step-num">3</span><span>C<sub>oss</sub> Charge Share</span></button>
+        <button id="desk-tab-1-3" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="1" data-lesson="3" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-3" class="m3-step-num">4</span><span>Miller Turn-On</span></button>
+        <button id="desk-tab-1-4" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="1" data-lesson="4" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-4" class="m3-step-num">5</span><span>Bootstrap Drive</span></button>
+        <button id="desk-tab-1-5" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="1" data-lesson="5" class="ctrl-btn m3-lesson-tab"><span id="desk-num-1-5" class="m3-step-num">6</span><span>Loop &amp; Kelvin Pin</span></button>
       </nav>
-      <nav id="tabs-mod-2" aria-label="M3 Lessons" class="m3-lesson-strip hidden">
-        <button id="desk-tab-2-0" type="button" data-mod="2" data-lesson="0" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-0" class="m3-step-num">1</span><span>Switching Trajectories</span></button>
-        <button id="desk-tab-2-1" type="button" data-mod="2" data-lesson="1" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-1" class="m3-step-num">2</span><span>ZVS Energy &amp; Timing</span></button>
-        <button id="desk-tab-2-2" type="button" data-mod="2" data-lesson="2" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-2" class="m3-step-num">3</span><span>TCM / QSW ZVS</span></button>
-        <button id="desk-tab-2-3" type="button" data-mod="2" data-lesson="3" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-3" class="m3-step-num">4</span><span>Zero-Current (ZCS)</span></button>
-        <button id="desk-tab-2-4" type="button" data-mod="2" data-lesson="4" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-4" class="m3-step-num">5</span><span>LLC Resonant Tank</span></button>
-        <button id="desk-tab-2-5" type="button" data-mod="2" data-lesson="5" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-5" class="m3-step-num">6</span><span>PSFB &amp; Topology Map</span></button>
+      <nav id="tabs-mod-2" role="tablist" aria-label="M3 Lessons" class="m3-lesson-strip hidden">
+        <button id="desk-tab-2-0" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="2" data-lesson="0" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-0" class="m3-step-num">1</span><span>Switching Trajectories</span></button>
+        <button id="desk-tab-2-1" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="2" data-lesson="1" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-1" class="m3-step-num">2</span><span>ZVS Energy &amp; Timing</span></button>
+        <button id="desk-tab-2-2" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="2" data-lesson="2" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-2" class="m3-step-num">3</span><span>TCM / QSW ZVS</span></button>
+        <button id="desk-tab-2-3" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="2" data-lesson="3" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-3" class="m3-step-num">4</span><span>Zero-Current (ZCS)</span></button>
+        <button id="desk-tab-2-4" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="2" data-lesson="4" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-4" class="m3-step-num">5</span><span>LLC Resonant Tank</span></button>
+        <button id="desk-tab-2-5" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="2" data-lesson="5" class="ctrl-btn m3-lesson-tab"><span id="desk-num-2-5" class="m3-step-num">6</span><span>PSFB &amp; Topology Map</span></button>
       </nav>
-      <nav id="tabs-mod-3" aria-label="M4 Lessons" class="m3-lesson-strip hidden">
-        <button id="desk-tab-3-0" type="button" data-mod="3" data-lesson="0" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-0" class="m3-step-num">1</span><span>Architecture &amp; SPS</span></button>
-        <button id="desk-tab-3-1" type="button" data-mod="3" data-lesson="1" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-1" class="m3-step-num">2</span><span>ZVS Boundaries &amp; M</span></button>
-        <button id="desk-tab-3-2" type="button" data-mod="3" data-lesson="2" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-2" class="m3-step-num">3</span><span>Reactive Backflow</span></button>
-        <button id="desk-tab-3-3" type="button" data-mod="3" data-lesson="3" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-3" class="m3-step-num">4</span><span>EPS &amp; DPS Control</span></button>
-        <button id="desk-tab-3-4" type="button" data-mod="3" data-lesson="4" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-4" class="m3-step-num">5</span><span>Optimal TPS</span></button>
-        <button id="desk-tab-3-5" type="button" data-mod="3" data-lesson="5" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-5" class="m3-step-num">6</span><span>Hardware &amp; DC Bias</span></button>
+      <nav id="tabs-mod-3" role="tablist" aria-label="M4 Lessons" class="m3-lesson-strip hidden">
+        <button id="desk-tab-3-0" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="3" data-lesson="0" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-0" class="m3-step-num">1</span><span>Architecture &amp; SPS</span></button>
+        <button id="desk-tab-3-1" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="3" data-lesson="1" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-1" class="m3-step-num">2</span><span>ZVS Boundaries &amp; M</span></button>
+        <button id="desk-tab-3-2" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="3" data-lesson="2" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-2" class="m3-step-num">3</span><span>Reactive Backflow</span></button>
+        <button id="desk-tab-3-3" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="3" data-lesson="3" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-3" class="m3-step-num">4</span><span>EPS &amp; DPS Control</span></button>
+        <button id="desk-tab-3-4" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="3" data-lesson="4" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-4" class="m3-step-num">5</span><span>Optimal TPS</span></button>
+        <button id="desk-tab-3-5" type="button" role="tab" aria-selected="false" tabindex="-1" data-mod="3" data-lesson="5" class="ctrl-btn m3-lesson-tab"><span id="desk-num-3-5" class="m3-step-num">6</span><span>Hardware &amp; DC Bias</span></button>
       </nav>
 
       <!-- Mobile Navigation (< 640px): Always-Visible M1-M4 Strip + Lesson Dropdown -->
@@ -202,11 +205,11 @@
     </header>
 
     <!-- Unified Main Content (4 Modules, 24 Lessons) -->
-    <main class="space-y-4">
+    <main id="main-content" class="space-y-4">
       <!-- Module Description & Syllabus Overview (Shown when selecting a module) -->
-      <section id="module-overview" aria-label="Module description and syllabus" class="space-y-4"></section>
+      <section id="module-overview" role="tabpanel" aria-label="Module description and syllabus" class="space-y-4"></section>
 
-      <div id="module-pane-0" class="module-pane hidden space-y-4">
+      <div id="module-pane-0" role="tabpanel" class="module-pane hidden space-y-4">
 <section id="m1-lesson-0" class="space-y-4">
       <div class="m3-goal-banner">
         <div class="m3-overline">Lesson 1 Objective</div>
@@ -493,7 +496,7 @@
             <button type="button" class="quiz-opt" data-quiz="0" data-correct="true">To suppress the parasitic NPN BJT from latching up &mdash; creating the intrinsic body diode.</button>
             <button type="button" class="quiz-opt" data-quiz="0" data-correct="false">To make the gate insulator conduct DC bias current.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m1-quiz-fb-0"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m1-quiz-fb-0"></div>
         </div>
       </div>
     </section>
@@ -676,7 +679,7 @@
             <button type="button" class="quiz-opt" data-quiz="1" data-correct="true">At the midpoint (V<sub>DS</sub> = V<sub>bus</sub>/2, I<sub>D</sub> = V<sub>bus</sub> / 2R<sub>L</sub>).</button>
             <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">Deep inside the Ohmic region (V<sub>DS</sub> &lt; 1 V).</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m1-quiz-fb-1"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m1-quiz-fb-1"></div>
         </div>
       </div>
     </section>
@@ -881,7 +884,7 @@
             <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Turning the gate ON breaks the P-body / N&#8315; junction open circuit.</button>
             <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">It reduces switching frequency automatically.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m1-quiz-fb-2"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m1-quiz-fb-2"></div>
         </div>
       </div>
     </section>
@@ -1078,7 +1081,7 @@
             <button type="button" class="quiz-opt" data-quiz="3" data-correct="true">Nearly all I<sub>g</sub> is diverted into discharging C<sub>gd</sub> while V<sub>DS</sub> falls rapidly, leaving none to charge C<sub>gs</sub>.</button>
             <button type="button" class="quiz-opt" data-quiz="3" data-correct="false">The inductor current drops to zero during the plateau.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m1-quiz-fb-3"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m1-quiz-fb-3"></div>
         </div>
       </div>
     </section>
@@ -1191,7 +1194,7 @@
         <div class="m3-eq-box">
           <div class="m3-overline">Governing Equations</div>
           <div class="m3-eq-list">
-            <div class="m3-eq-item"><span class="m3-eq-lbl">Total Switch Loss</span><span>P<sub>tot</sub> = P<sub>cond</sub> + (E<sub>on</sub> + E<sub>off</sub> + E<sub>oss</sub> + Q<sub>rr</sub>V<sub>bus</sub> + Q<sub>g</sub>V<sub>drive</sub> + E<sub>dt</sub>)&middot;f<sub>sw</sub></span></div>
+            <div class="m3-eq-item"><span class="m3-eq-lbl">Total Switch Loss</span><span>P<sub>tot</sub> = P<sub>cond</sub> + (E<sub>on</sub> + E<sub>off</sub> + E<sub>oss</sub> + Q<sub>rr</sub>V<sub>bus</sub> + Q<sub>g</sub>V<sub>drive</sub> + E<sub>dt</sub>)&middot;f<sub>sw</sub> &nbsp;(E<sub>dt</sub> = 2V<sub>sd</sub>I<sub>L</sub>t<sub>dt</sub> for buck low-side / full leg)</span></div>
             <div class="m3-eq-item"><span class="m3-eq-lbl">Coupled Conduction</span><span>P<sub>cond</sub> = I<sub>rms</sub><sup>2</sup> &middot; R<sub>DS(on)</sub>(T<sub>j</sub>)</span></div>
             <div class="m3-eq-item"><span class="m3-eq-lbl">Steady-State Thermal</span><span>T<sub>j</sub> = T<sub>amb</sub> + P<sub>tot</sub> &middot; (R<sub>th,jc</sub> + R<sub>th,cs</sub> + R<sub>th,sa</sub>)</span></div>
           </div>
@@ -1251,7 +1254,7 @@
             <button type="button" class="quiz-opt" data-quiz="4" data-correct="false">Body-diode reverse recovery loss (Q<sub>rr</sub>).</button>
             <button type="button" class="quiz-opt" data-quiz="4" data-correct="true">Turn-off overlap, conduction (I&sup2;R), gate drive, and dead-time conduction.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m1-quiz-fb-4"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m1-quiz-fb-4"></div>
         </div>
       </div>
 
@@ -1509,7 +1512,7 @@
             <button type="button" class="quiz-opt" data-quiz="5" data-correct="true">Tying both Sources together lets a single shared floating gate driver control both MOSFETs simultaneously.</button>
             <button type="button" class="quiz-opt" data-quiz="5" data-correct="false">Common-Drain cannot block negative voltage.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m1-quiz-fb-5"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m1-quiz-fb-5"></div>
         </div>
       </div>
 
@@ -1575,7 +1578,7 @@
       </div>
     </section>
       </div>
-      <div id="module-pane-1" class="module-pane hidden space-y-4">
+      <div id="module-pane-1" role="tabpanel" class="module-pane hidden space-y-4">
 <section id="m2-lesson-0" class="space-y-4">
       <div class="m3-goal-banner">
         <div class="m3-overline">Lesson 1 Objective</div>
@@ -1757,7 +1760,7 @@
             <button type="button" class="quiz-opt" data-quiz="0" data-correct="true">Low-side Q<sub>L</sub> body diode (pulling V<sub>sw</sub> down near &minus;V<sub>SD</sub>).</button>
             <button type="button" class="quiz-opt" data-quiz="0" data-correct="false">Neither switch &mdash; current drops instantly to zero.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m2-quiz-fb-0"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m2-quiz-fb-0"></div>
         </div>
       </div>
     </section>
@@ -1942,7 +1945,7 @@
             <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">To double the peak DC gate voltage above 20 V.</button>
             <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">To eliminate the need for dead time completely.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m2-quiz-fb-1"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m2-quiz-fb-1"></div>
         </div>
       </div>
     </section>
@@ -2067,7 +2070,7 @@
           <div class="m3-eq-list">
             <div class="m3-eq-item"><span class="m3-eq-lbl">Required Charge</span><span>Q<sub>tot</sub> = 2 &middot; Q<sub>oss</sub>(V<sub>bus</sub>) = 2 &middot; C<sub>o(tr)</sub> &middot; V<sub>bus</sub></span></div>
             <div class="m3-eq-item"><span class="m3-eq-lbl">Min Commutation Time</span><span>t<sub>comm</sub> &approx; (2 &middot; Q<sub>oss</sub>) / |I<sub>L</sub>|</span></div>
-            <div class="m3-eq-item"><span class="m3-eq-lbl">Half-Bridge ZVS Energy</span><span>&frac12; &middot; L &middot; I<sub>L</sub><sup>2</sup> &ge; 2 &middot; E<sub>oss</sub>(V<sub>bus</sub>) &nbsp;(inductive tank)</span></div>
+            <div class="m3-eq-item"><span class="m3-eq-lbl">Half-Bridge ZVS Energy</span><span>&frac12; &middot; L &middot; I<sub>L</sub><sup>2</sup> &ge; 2 &middot; E<sub>oss</sub>(V<sub>bus</sub>) &nbsp;(linear C<sub>oss</sub>; nonlinear SJ needs Q<sub>oss</sub>&middot;V<sub>bus</sub> = C<sub>o(tr)</sub>V<sub>bus</sub><sup>2</sup>)</span></div>
             <div class="m3-eq-item"><span class="m3-eq-lbl">Incomplete-ZVS Dump</span><span>E<sub>res</sub> &approx; 2 &middot; &frac12; C<sub>o(er)</sub> &middot; V<sub>res</sub><sup>2</sup> &nbsp;at turn-on</span></div>
           </div>
         </div>
@@ -2127,7 +2130,7 @@
             <button type="button" class="quiz-opt" data-quiz="2" data-correct="true">Because the stiff DC bus acts as an AC ground, placing C<sub>oss,H</sub> and C<sub>oss,L</sub> effectively in parallel across V<sub>sw</sub>.</button>
             <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Because half of the charge leaks out through the gate resistor.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m2-quiz-fb-2"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m2-quiz-fb-2"></div>
         </div>
       </div>
     </section>
@@ -2312,7 +2315,7 @@
             <button type="button" class="quiz-opt" data-quiz="3" data-correct="true">Yes &mdash; internal polysilicon resistance R<sub>g,int</sub> and the C<sub>gd</sub>/(C<sub>gd</sub>+C<sub>gs</sub>) capacitive divider remain inside the package.</button>
             <button type="button" class="quiz-opt" data-quiz="3" data-correct="false">Only if the junction temperature is below 0 &deg;C.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m2-quiz-fb-3"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m2-quiz-fb-3"></div>
         </div>
       </div>
     </section>
@@ -2504,7 +2507,7 @@
             <button type="button" class="quiz-opt" data-quiz="4" data-correct="false">To double the high-side switching frequency automatically.</button>
             <button type="button" class="quiz-opt" data-quiz="4" data-correct="false">Because C<sub>VDD</sub> must block the full 400 V DC bus voltage.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m2-quiz-fb-4"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m2-quiz-fb-4"></div>
         </div>
       </div>
     </section>
@@ -2744,7 +2747,7 @@
             <button type="button" class="quiz-opt" data-quiz="5" data-correct="true">It separates the gate-drive return from the high-di/dt power Source lead, eliminating L<sub>cs</sub>&middot;di/dt negative feedback against V<sub>GS</sub>.</button>
             <button type="button" class="quiz-opt" data-quiz="5" data-correct="false">It replaces the body diode with an external Schottky automatically.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m2-quiz-fb-5"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m2-quiz-fb-5"></div>
         </div>
       </div>
 
@@ -2837,7 +2840,7 @@
       </div>
     </section>
       </div>
-      <div id="module-pane-2" class="module-pane hidden space-y-4">
+      <div id="module-pane-2" role="tabpanel" class="module-pane hidden space-y-4">
 <section id="m3-lesson-0" class="space-y-4">
       <div class="m3-goal-banner">
         <div class="m3-overline">Lesson 1 Objective</div>
@@ -3024,7 +3027,7 @@
             <button type="button" class="quiz-opt" data-quiz="0" data-correct="false">MOSFETs have a huge minority-carrier current tail during turn-off.</button>
             <button type="button" class="quiz-opt" data-quiz="0" data-correct="false">ZVS reduces R<sub>DS(on)</sub> conduction resistance by 50%.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m3-quiz-fb-0"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m3-quiz-fb-0"></div>
         </div>
       </div>
     </section>
@@ -3150,13 +3153,13 @@
             <div class="m3-eq-item"><span class="m3-eq-lbl">Tank Impedance &amp; &omega;<sub>r</sub></span><span>Z<sub>0</sub> = &radic;(L<sub>r</sub> / C<sub>eq</sub>), &nbsp;&omega;<sub>r</sub> = 1 / &radic;(L<sub>r</sub> &middot; C<sub>eq</sub>)</span></div>
             <div class="m3-eq-item"><span class="m3-eq-lbl">Energy Condition</span><span>&frac12; L<sub>r</sub> I<sub>0</sub><sup>2</sup> &ge; &frac12; C<sub>eq</sub> V<sub>bus</sub><sup>2</sup> &nbsp;&hArr;&nbsp; Z<sub>0</sub> &middot; I<sub>0</sub> &ge; V<sub>bus</sub></span></div>
             <div class="m3-eq-item"><span class="m3-eq-lbl">Min Safe ZVS Time</span><span>t<sub>min</sub> = arcsin(V<sub>bus</sub> / (Z<sub>0</sub> &middot; I<sub>0</sub>)) / &omega;<sub>r</sub></span></div>
-            <div class="m3-eq-item"><span class="m3-eq-lbl">Rebound Ceiling t<sub>max</sub></span><span>t<sub>max</sub> = t<sub>min</sub> + L<sub>r</sub> &middot; I<sub>rem</sub> / V<sub>clamp</sub> &nbsp;(I<sub>rem</sub> = I<sub>0</sub> cos(&omega;<sub>r</sub> t<sub>min</sub>))</span></div>
+            <div class="m3-eq-item"><span class="m3-eq-lbl">Rebound Ceiling t<sub>max</sub></span><span>t<sub>max</sub> = t<sub>min</sub> + L<sub>r</sub> &middot; I<sub>rem</sub> / V<sub>clamp</sub> &nbsp;(V<sub>clamp</sub> = V<sub>bus</sub>; I<sub>rem</sub> = I<sub>0</sub> cos(&omega;<sub>r</sub> t<sub>min</sub>))</span></div>
           </div>
         </div>
 
         <div class="m3-try-box">
           <div class="m3-overline">Guided Lab Experiment</div>
-          <p>Click <strong>Energy Starved (Valley)</strong>: CoolMOS CFD7 stops 125 V short of zero! Now switch to <strong>Wolfspeed SiC</strong> at the exact same L<sub>r</sub> and I<sub>0</sub> &mdash; smaller C<sub>eq</sub> raises Z<sub>0</sub> and achieves crisp <strong>Full ZVS</strong>. Finally click <strong>Too Long &rarr; Rebound Loss!</strong> to watch current flip negative and bounce V<sub>sw</sub> back up.</p>
+          <p>Click <strong>Energy Starved (Valley)</strong>: CoolMOS CFD7 stops ~107 V short of zero! Now switch to <strong>Wolfspeed SiC</strong> at the exact same L<sub>r</sub> and I<sub>0</sub> &mdash; smaller C<sub>eq</sub> raises Z<sub>0</sub> and achieves crisp <strong>Full ZVS</strong>. Finally click <strong>Too Long &rarr; Rebound Loss!</strong> to watch current flip negative and bounce V<sub>sw</sub> back up.</p>
         </div>
 
         <div class="m3-res-block">
@@ -3209,7 +3212,7 @@
             <button type="button" class="quiz-opt" data-quiz="1" data-correct="true">I<sub>L</sub> reverses polarity and recharges C<sub>oss</sub> back up away from 0 V, losing ZVS (&ldquo;rebound&rdquo;).</button>
             <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">The resonant tank impedance Z<sub>0</sub> doubles automatically.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m3-quiz-fb-1"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m3-quiz-fb-1"></div>
         </div>
       </div>
     </section>
@@ -3395,7 +3398,7 @@
             <button type="button" class="quiz-opt" data-quiz="2" data-correct="true">Negative current flows back into V<sub>sw</sub> during dead time, charging C<sub>oss,L</sub> and discharging C<sub>oss,H</sub> up to +V<sub>bus</sub> before Q<sub>H</sub> closes.</button>
             <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">Because positive current cannot pass through an N-channel MOSFET.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m3-quiz-fb-2"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m3-quiz-fb-2"></div>
         </div>
       </div>
     </section>
@@ -3527,7 +3530,7 @@
           <div class="m3-eq-list">
             <div class="m3-eq-item"><span class="m3-eq-lbl">Resonant Tank Current</span><span>i<sub>S</sub>(t) = I<sub>out</sub> + (V<sub>bus</sub> / Z<sub>0</sub>) &middot; sin(&omega;<sub>r</sub> t), &nbsp;Z<sub>0</sub> = &radic;(L<sub>r</sub> / C<sub>r</sub>)</span></div>
             <div class="m3-eq-item"><span class="m3-eq-lbl">ZCS Load Condition</span><span>I<sub>out</sub> &lt; I<sub>max,ZCS</sub> = V<sub>bus</sub> / Z<sub>0</sub> &nbsp;(else never hits 0 A!)</span></div>
-            <div class="m3-eq-item"><span class="m3-eq-lbl">Zero-Crossing Angles</span><span>&alpha; = arcsin(I<sub>out</sub> &middot; Z<sub>0</sub> / V<sub>bus</sub>); &nbsp;&theta;<sub>1</sub> = &pi; + &alpha;, &nbsp;&theta;<sub>2</sub> = 2&pi; &minus; &alpha;</span></div>
+            <div class="m3-eq-item"><span class="m3-eq-lbl">Zero-Crossing Angles</span><span>&alpha; = arcsin(I<sub>out</sub> &middot; Z<sub>0</sub> / V<sub>bus</sub>); &nbsp;&theta;<sub>1</sub> = &pi; + &alpha;, &nbsp;&theta;<sub>2</sub> = 2&pi; &minus; &alpha; &nbsp;(t<sub>p</sub> = L<sub>r</sub>I<sub>out</sub>/V<sub>bus</sub> + &theta;/&omega;<sub>r</sub>)</span></div>
             <div class="m3-eq-item"><span class="m3-eq-lbl">Capacitor Peak Voltage</span><span>v<sub>Cr,pk</sub> = 2 &middot; V<sub>bus</sub> &nbsp;(unclamped sinusoidal doubling)</span></div>
           </div>
         </div>
@@ -3587,7 +3590,7 @@
             <button type="button" class="quiz-opt" data-quiz="3" data-correct="true">The sinusoidal tank current never crosses zero, so ZCS is lost and the switch must hard-interrupt full load current.</button>
             <button type="button" class="quiz-opt" data-quiz="3" data-correct="false">Capacitor voltage clamps automatically at 0.5&middot;V<sub>bus</sub>.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m3-quiz-fb-3"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m3-quiz-fb-3"></div>
         </div>
       </div>
     </section>
@@ -3772,7 +3775,7 @@
             <button type="button" class="quiz-opt" data-quiz="4" data-correct="false">Because capacitors stop conducting alternating current below f<sub>r</sub>.</button>
             <button type="button" class="quiz-opt" data-quiz="4" data-correct="false">To keep the output voltage fixed at 0 V during regulation.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m3-quiz-fb-4"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m3-quiz-fb-4"></div>
         </div>
       </div>
     </section>
@@ -4077,7 +4080,7 @@
             <button type="button" class="quiz-opt" data-quiz="5" data-correct="false">Because the lagging leg receives only half the DC bus voltage.</button>
             <button type="button" class="quiz-opt" data-quiz="5" data-correct="false">Because MOSFET C<sub>oss</sub> doubles on the right half-bridge leg.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m3-quiz-fb-5"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m3-quiz-fb-5"></div>
         </div>
       </div>
 
@@ -4170,7 +4173,7 @@
       </div>
     </section>
       </div>
-      <div id="module-pane-3" class="module-pane hidden space-y-4">
+      <div id="module-pane-3" role="tabpanel" class="module-pane hidden space-y-4">
 <section id="m4-lesson-0" class="space-y-4">
       <div class="m3-goal-banner">
         <div class="m3-overline">Lesson 1 Objective</div>
@@ -4358,7 +4361,7 @@
             <button type="button" class="quiz-opt" data-quiz="0" data-correct="true">Changing the sign of phase shift &phi; so the secondary bridge square wave leads the primary bridge (&phi; &lt; 0&deg;).</button>
             <button type="button" class="quiz-opt" data-quiz="0" data-correct="false">Increasing duty cycle on Q<sub>1</sub>&ndash;Q<sub>4</sub> from 50% to 75%.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m4-quiz-fb-0"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m4-quiz-fb-0"></div>
         </div>
       </div>
     </section>
@@ -4544,7 +4547,7 @@
             <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">The primary bridge (Q<sub>1</sub>&ndash;Q<sub>4</sub>), because V<sub>1</sub> is higher than V<sub>2</sub>.</button>
             <button type="button" class="quiz-opt" data-quiz="1" data-correct="false">Neither bridge ever loses ZVS in SPS as long as f<sub>sw</sub> is constant.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m4-quiz-fb-1"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m4-quiz-fb-1"></div>
         </div>
       </div>
     </section>
@@ -4727,7 +4730,7 @@
             <button type="button" class="quiz-opt" data-quiz="2" data-correct="true">Energy circulates backward into the primary DC bus capacitor, raising I<sub>RMS</sub> and conduction/turn-off losses with zero net output power.</button>
             <button type="button" class="quiz-opt" data-quiz="2" data-correct="false">All 8 MOSFETs enter shoot-through simultaneously to dump excess energy.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m4-quiz-fb-2"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m4-quiz-fb-2"></div>
         </div>
       </div>
     </section>
@@ -4917,7 +4920,7 @@
             <button type="button" class="quiz-opt" data-quiz="3" data-correct="false">The secondary (lower-voltage) bridge, making the voltage mismatch even wider.</button>
             <button type="button" class="quiz-opt" data-quiz="3" data-correct="false">Neither bridge; EPS alters switching frequency instead of pulse width.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m4-quiz-fb-3"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m4-quiz-fb-3"></div>
         </div>
       </div>
     </section>
@@ -5123,7 +5126,7 @@
             <button type="button" class="quiz-opt" data-quiz="4" data-correct="true">Aligning pulse edges so i<sub>L</sub> starts and finishes cleanly at 0 A eliminates reactive backflow power and slashes I<sub>RMS</sub> while preserving soft switching.</button>
             <button type="button" class="quiz-opt" data-quiz="4" data-correct="false">It raises the voltage ratio M above 2.0 using voltage doublers.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m4-quiz-fb-4"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m4-quiz-fb-4"></div>
         </div>
       </div>
     </section>
@@ -5366,7 +5369,7 @@
             <button type="button" class="quiz-opt" data-quiz="5" data-correct="true">To block tiny DC volt-second offsets caused by asymmetric dead time or step transients, preventing transformer core flux-walking into saturation.</button>
             <button type="button" class="quiz-opt" data-quiz="5" data-correct="false">To eliminate the need for any gate-driver isolation across the bridge.</button>
           </div>
-          <div class="m3-quiz-fb hidden" id="m4-quiz-fb-5"></div>
+          <div class="m3-quiz-fb hidden" role="status" aria-live="polite" id="m4-quiz-fb-5"></div>
         </div>
       </div>
 
@@ -5505,10 +5508,10 @@
       dark: {
               "--background": "#0b0e14",
               "--content": "#121722",
-              "--card": "#171d29",
+              "--card": "#182030",
               "--sidebar": "#1c2434",
-              "--m3-surface-high": "#1f2738",
-              "--m3-surface-highest": "#2b354a",
+              "--m3-surface-high": "#202a3e",
+              "--m3-surface-highest": "#2b3750",
               "--border": "#414e68",
               "--card-border": "#2c364b",
               "--m3-outline": "#7c8aa6",
@@ -7844,7 +7847,7 @@
         } else {
           // ZVS Turn-on
           vg = Vd * (1 - Math.exp(-tt / (Rg * Ciss)));
-          vd = tt < b2 ? 0.7 : IL * RonTyp;
+          vd = tt < b2 ? -0.7 : IL * RonTyp;
           if (tt < b1) id = -0.25 * IL;
           else if (tt < b2) id = -0.25 * IL + 1.25 * IL * ((tt - b1) / Math.max(1e-3, t2));
           else id = IL;
@@ -8149,7 +8152,7 @@
         // 1: V_GS
         drawTrace(wf.vgsArr, 0, (v, b) => v / b.max, T.c1);
         // 2: V_DS (norm) + I_D (norm)
-        drawTrace(wf.vdsArr, 1, (v) => v / wf.Vbus, T.c4);
+        drawTrace(wf.vdsArr, 1, (v) => Math.max(0, Math.min(1, (v + 0.04 * wf.Vbus) / (1.08 * wf.Vbus))), T.c4);
         drawTrace(wf.idArr, 1, (v) => (v + 0.25 * wf.IL) / (1.3 * wf.IL), T.c2);
         drawBadgeText(ctx, "Vds", padL + pw - 68, bands[1].y + 12, withAlpha(T.card, 0.88), T.c4, "left", `700 12px ${FONT_MONO}`);
         drawBadgeText(ctx, "Id", padL + pw - 30, bands[1].y + 12, withAlpha(T.card, 0.88), T.c2, "left", `700 12px ${FONT_MONO}`);
@@ -8223,7 +8226,7 @@
         pCoss = isZvs ? 0 : dev.Eoss * f;
         pQrr = isZvs ? 0 : dev.Qrr * Vbus * f;
         pGate = dev.Qg * dev.Vdrv * f;
-        pDt = dev.Vsd * il * Math.min(0.15, 2 * dev.tdt * f);
+        pDt = dev.Vsd * il * Math.min(0.15, 2 * dev.tdt * f); // 2 edges/cycle (buck low-side / full leg)
         pTot = pCond + pOvOn + pOvOff + pCoss + pQrr + pGate + pDt;
         Tj = Math.min(350, Tamb + Rth * pTot);
       }
@@ -9376,7 +9379,7 @@
         name: "IPW60R070CFD7",
         ron25: 0.057, ronHot: 0.130, vsd: 1.0,
         vth25: 4.0, kt: 0.006, rgInt: 5.9,
-        qg: 67e-9, cotr: 550e-12, coer: 120e-12,
+        qg: 67e-9, cotr: 550e-12, coer: 96e-12,
         cgs: 2800e-12, cgdEff: 95e-12, tdOff0: 42, tf0: 14, tdOn0: 16
       },
       sic: {
@@ -11194,8 +11197,9 @@
     // SHARED DEVICE PROFILES (Verified Datasheets + Typical 650 V IGBT)
     // =========================================================================
     const DEV = {
-      sic: { name: "C3M0060065D", coer: 95e-12, cotr: 130e-12, ceqRes: 260e-12, tonNs: 18, toffNs: 16, tailNs: 0, qrr: 40e-9, ron: 0.075, fit: "ZVS" },
-      si:  { name: "IPW60R070CFD7", coer: 120e-12, cotr: 550e-12, ceqRes: 560e-12, tonNs: 28, toffNs: 26, tailNs: 0, qrr: 250e-9, ron: 0.110, fit: "ZVS" },
+      // Unified with M1-L5 hot-operating datasheet values (C3M0060065D: ~102 nC @25°C, 190 nC @150°C); ceqRes = effective half-bridge resonant C_eq
+      sic: { name: "C3M0060065D", coer: 95e-12, cotr: 130e-12, ceqRes: 260e-12, tonNs: 18, toffNs: 16, tailNs: 0, qrr: 190e-9, ron: 0.075, fit: "ZVS" },
+      si:  { name: "IPW60R070CFD7", coer: 96e-12, cotr: 550e-12, ceqRes: 560e-12, tonNs: 28, toffNs: 26, tailNs: 0, qrr: 570e-9, ron: 0.110, fit: "ZVS" },
       igbt:{ name: "650 V FS IGBT", coer: 85e-12, cotr: 220e-12, ceqRes: 360e-12, tonNs: 35, toffNs: 40, tailNs: 140, qrr: 420e-9, ron: 0.120, fit: "ZCS" }
     };
 
@@ -11208,7 +11212,7 @@
       const d = DEV[l1.dev];
       const v = l1.vbus, il = l1.il, f = l1.fsw * 1e3;
       const eOss = 0.5 * d.coer * v * v; // J
-      const eQrr = 0.5 * v * d.qrr * (il / 15);
+      const eQrr = v * d.qrr * (il / 15);
       const eOnHard = 0.5 * v * il * (d.tonNs * 1e-9) + eOss + eQrr;
       const eOffHard = 0.5 * v * il * (d.toffNs * 1e-9) + (d.tailNs > 0 ? 0.28 * v * il * (d.tailNs * 1e-9) : 0);
       const pHard = (eOnHard + eOffHard) * f;
@@ -11441,7 +11445,7 @@
 
     function calcL2() {
       const d = DEV[l2.dev];
-      const vbus = 400, vClamp = 200;
+      const vbus = 400, vClamp = vbus;
       const lrH = l2.lr * 1e-6;
       const ceq = d.ceqRes;
       const z0 = Math.sqrt(lrH / ceq);
@@ -11471,8 +11475,10 @@
         if (ts <= tMin) return { v: Math.max(0, vbus - z0 * l2.i0 * Math.sin(wr * ts)), i: l2.i0 * Math.cos(wr * ts), reg: "res" };
         if (ts <= tMax) return { v: 0, i: iRem - (vClamp / lrH) * (ts - tMin), reg: "clamp" };
         const dtR = ts - tMax;
-        const vReb = Math.min(vbus, vClamp * (1 - Math.cos(wr * dtR)));
-        const iReb = -(vClamp / z0) * Math.sin(wr * dtR);
+        const angR = wr * dtR;
+        if (angR >= Math.PI / 2) return { v: vbus, i: -(vClamp / z0), reg: "rebound" };
+        const vReb = vClamp * (1 - Math.cos(angR));
+        const iReb = -(vClamp / z0) * Math.sin(angR);
         return { v: vReb, i: iReb, reg: "rebound" };
       };
 
@@ -11522,7 +11528,7 @@
       });
     });
     document.getElementById("l2-pre-opt").addEventListener("click", () => { l2.dev = "si"; l2.lr = 12; l2.i0 = 6.0; l2.td = 140; clearL2Presets(); document.getElementById("l2-pre-opt").classList.add("active"); syncL2Controls(); });
-    document.getElementById("l2-pre-val").addEventListener("click", () => { l2.dev = "si"; l2.lr = 12; l2.i0 = 2.0; l2.td = 100; clearL2Presets(); document.getElementById("l2-pre-val").classList.add("active"); syncL2Controls(); });
+    document.getElementById("l2-pre-val").addEventListener("click", () => { l2.dev = "si"; l2.lr = 12; l2.i0 = 2.0; l2.td = 80; clearL2Presets(); document.getElementById("l2-pre-val").classList.add("active"); syncL2Controls(); });
     document.getElementById("l2-pre-reb").addEventListener("click", () => { l2.dev = "si"; l2.lr = 8; l2.i0 = 4.0; l2.td = 360; clearL2Presets(); document.getElementById("l2-pre-reb").classList.add("active"); syncL2Controls(); });
     document.getElementById("l2-play").addEventListener("click", () => { l2.playing = !l2.playing; syncL2Controls(); });
 
@@ -11684,7 +11690,7 @@
       // Loss breakdown: live point vs Hard CCM reference (L_ccm = 120 uH)
       const ron = 0.065;
       const eOss = 0.5 * 120e-12 * vin * vin;
-      const eQrr = 0.5 * vin * 120e-9;
+      const eQrr = vin * 120e-9;
       const pCond = iRms * iRms * ron + iRms * iRms * 0.025; // FET + inductor DCR
       const pOn = fullZvs ? 0 : partialZvs ? (eOss * 0.45 + 0.5 * vin * Math.max(0.2, iZvsReq + iVal) * 8e-9) * fHz : (eOss + eQrr + 0.5 * vin * Math.max(0.5, iVal) * 18e-9) * fHz;
       const pOff = (0.5 * vin * Math.max(0.5, iPk) * 10e-9) * fHz * 0.55;
@@ -11893,8 +11899,9 @@
       const alpha = zcsOk ? Math.asin(l4.iout / iMaxZcs) : Math.PI / 2;
       const th1 = Math.PI + alpha;
       const th2 = 2 * Math.PI - alpha;
+      const t01Us = (l4.iout / Math.max(1e-6, iMaxZcs)) / (2 * Math.PI) * tResUs;
       const tpUs = zcsOk
-        ? ((l4.mode === "half" ? th1 : th2) / (2 * Math.PI)) * tResUs
+        ? t01Us + ((l4.mode === "half" ? th1 : th2) / (2 * Math.PI)) * tResUs
         : tResUs * 0.5;
       const eCoss = 0.5 * 95e-12 * l4.vbus * l4.vbus * 1e6; // uJ (SiC reference)
       return { iMaxZcs, zcsOk, iPk, margin, vCrPk, tResUs, alpha, th1, th2, tpUs, eCoss };
@@ -12139,6 +12146,27 @@
       return { rIn: rp, xIn: xin, phiDeg };
     }
 
+    function findLlcZvsBoundary(q, ln) {
+      // Root-find Im{Z_in(f_n)} = 0 via bisection (exact FHA zero-phase ZVS boundary)
+      let prevF = 0.20, prevX = llcZin(prevF, q, ln).xIn;
+      if (prevX >= 0) return prevF;
+      for (let f = 0.205; f <= 1.10; f += 0.005) {
+        const curX = llcZin(f, q, ln).xIn;
+        if (curX >= 0) {
+          let lo = prevF, hi = f;
+          for (let it = 0; it < 16; it++) {
+            const mid = 0.5 * (lo + hi);
+            if (llcZin(mid, q, ln).xIn >= 0) hi = mid;
+            else lo = mid;
+          }
+          return 0.5 * (lo + hi);
+        }
+        prevF = f;
+        prevX = curX;
+      }
+      return 1.0;
+    }
+
     function calcL5() {
       const m = llcGain(l5.fn, l5.q, l5.ln);
       const z = llcZin(l5.fn, l5.q, l5.ln);
@@ -12148,13 +12176,14 @@
         const g = llcGain(f, l5.q, l5.ln);
         if (g > mMax) { mMax = g; fPeak = f; }
       }
+      const fZvs = findLlcZvsBoundary(l5.q, l5.ln);
       const inductive = z.phiDeg > 0;
       const secZcs = inductive && l5.fn <= 1.02;
       // Approximate peak magnetizing current for V_in = 400 V HB (200 V amp), L_m = L_n * 32 uH, f_r = 134 kHz
       const lmH = l5.ln * 32e-6;
       const fsw = l5.fn * 134e3;
       const imPk = 200 / (4 * lmH * fsw);
-      return { m, phiDeg: z.phiDeg, mMax, fPeak, inductive, secZcs, imPk };
+      return { m, phiDeg: z.phiDeg, mMax, fPeak, fZvs, inductive, secZcs, imPk };
     }
 
     function syncL5Controls() {
@@ -12213,20 +12242,16 @@
         const toX = (f) => padL + ((f - fMin) / (fMax - fMin)) * pw;
         const toY = (m) => padT + ph - (Math.min(mMaxAx, m) / mMaxAx) * ph;
 
-        // Capacitive vs Inductive shade split at fPeak (for current Q)
+        // Capacitive vs Inductive shade split at exact zero-phase boundary fZvs (Im{Z_in} = 0)
         const ridgePts = [];
         for (let qv = 0.15; qv <= 1.25; qv += 0.08) {
-          let bestF = 0.48, bestM = 0;
-          for (let f = 0.46; f <= 1.05; f += 0.01) {
-            const g = llcGain(f, qv, l5.ln);
-            if (g > bestM) { bestM = g; bestF = f; }
-          }
-          ridgePts.push([toX(bestF), toY(Math.min(mMaxAx, bestM))]);
+          const fz = findLlcZvsBoundary(qv, l5.ln);
+          ridgePts.push([toX(fz), toY(Math.min(mMaxAx, llcGain(fz, qv, l5.ln)))]);
         }
         ctx.fillStyle = withAlpha(T.error, 0.09);
-        ctx.fillRect(padL, padT, Math.max(0, toX(r.fPeak) - padL), ph);
+        ctx.fillRect(padL, padT, Math.max(0, toX(r.fZvs) - padL), ph);
         ctx.fillStyle = withAlpha(T.success, 0.07);
-        ctx.fillRect(toX(r.fPeak), padT, padL + pw - toX(r.fPeak), ph);
+        ctx.fillRect(toX(r.fZvs), padT, padL + pw - toX(r.fZvs), ph);
 
         // Grid
         ctx.strokeStyle = withAlpha(T.border, 0.35); ctx.lineWidth = 1;
@@ -12261,7 +12286,7 @@
         }
         ctx.stroke();
 
-        // Peak-gain ZVS boundary ridge
+        // Exact zero-phase ZVS boundary ridge (phi_in = 0 deg)
         ctx.setLineDash([5, 3]); ctx.strokeStyle = T.error; ctx.lineWidth = 1.8;
         ctx.beginPath();
         ridgePts.forEach((p, i) => { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
@@ -12962,11 +12987,12 @@
       const Pcond = 2 * Rds * Irms * Irms + 2 * Rds * (Irms * n) * (Irms * n);
       const Eoss1 = 0.5 * Coss1 * V1 * V1;
       const Eoss2 = 0.5 * Coss2 * V2 * V2;
+      // 2 turn-on transitions per half-bridge leg per cycle × 2·E_oss = 4·E_oss full-cycle hard capacitive loss
       const legOnLoss = (m, iz, eoss, v) => {
-        if (iz <= 1e-9) return m >= 0 ? 0 : 2 * eoss * 1.6;
+        if (iz <= 1e-9) return m >= 0 ? 0 : 4 * eoss * 1.6;
         if (m >= iz) return 0;
-        if (m >= 0) return 2 * eoss * (1 - (m / iz) * (m / iz)); // partial Coss residual, zero Qrr
-        return 2 * eoss + 2 * 60e-9 * v * Math.min(1, Math.abs(m) / 10); // hard turn-on + Qrr
+        if (m >= 0) return 4 * eoss * (1 - (m / iz) * (m / iz)); // partial Coss residual, zero Qrr
+        return 4 * eoss + 2 * 60e-9 * v * Math.min(1, Math.abs(m) / 10); // hard turn-on + 2-switch Qrr
       };
       const PzvsLoss = (
         legOnLoss(mA, Izvs1, Eoss1, V1) + legOnLoss(mB, Izvs1, Eoss1, V1) +
@@ -14849,6 +14875,8 @@
       activeMod = nextMod;
       activeLesson = nextLesson;
 
+      const hdrEl = document.querySelector("header.m3-header");
+      if (hdrEl) hdrEl.classList.toggle("in-lesson", activeLesson !== null);
       const overviewEl = document.getElementById("module-overview");
       if (overviewEl) {
         if (activeLesson === null) {
@@ -14867,6 +14895,8 @@
         if (strip) strip.classList.toggle("hidden", m !== activeMod);
         if (card) {
           card.classList.toggle("active", m === activeMod);
+          card.setAttribute("aria-selected", m === activeMod ? "true" : "false");
+          card.setAttribute("tabindex", m === activeMod ? "0" : "-1");
           if (m === activeMod) card.setAttribute("aria-current", "true");
           else card.removeAttribute("aria-current");
         }
@@ -14875,6 +14905,8 @@
           if (dt) {
             const isCur = activeLesson !== null && m === activeMod && l === activeLesson;
             dt.classList.toggle("active", isCur);
+            dt.setAttribute("aria-selected", isCur ? "true" : "false");
+            dt.setAttribute("tabindex", isCur || (activeLesson === null && m === activeMod && l === 0) ? "0" : "-1");
             if (isCur) dt.setAttribute("aria-current", "page");
             else dt.removeAttribute("aria-current");
           }
@@ -14951,7 +14983,7 @@
       }
       if (opts.save !== false) saveLocation(activeMod, activeLesson);
       if (opts.scrollTop) {
-        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }
+        try { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" }); } catch (_) { window.scrollTo(0, 0); }
       }
       if (activeLesson !== null) {
         requestAnimationFrame(() => {
@@ -15055,12 +15087,16 @@
       if (mq.addEventListener) mq.addEventListener("change", onMq);
     } catch (_) {}
 
-    // Single Master Animation Loop (ticks ONLY when a lesson is open!)
+    // Respect OS Reduced Motion preference in continuous animation loops
+    const rmMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    function prefersReducedMotion() { return !!(rmMq && rmMq.matches); }
+
+    // Single Master Animation Loop (ticks ONLY when a lesson is open and motion is allowed!)
     let lastTs = performance.now();
     function masterLoop(ts) {
       const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
       lastTs = ts;
-      if (activeLesson !== null && controllers[activeMod]) controllers[activeMod].tick(dt);
+      if (!prefersReducedMotion() && activeLesson !== null && controllers[activeMod]) controllers[activeMod].tick(dt);
       requestAnimationFrame(masterLoop);
     }
 

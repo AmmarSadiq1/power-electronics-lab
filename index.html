@@ -65,13 +65,14 @@
   </script>
 </head>
 <body data-pwa-root="./" class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <main class="hub-shell">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <main id="main-content" class="hub-shell">
     <!-- Suite Header -->
     <header class="hub-hero">
       <div class="hub-hero-top">
         <div class="min-w-0 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <img src="./assets/icons/icon.svg" alt="" width="36" height="36" style="border-radius: 10px; flex-shrink: 0;" />
+            <img src="./assets/icons/icon.svg" alt="" width="36" height="36" style="border-radius: var(--m3-shape-sm); flex-shrink: 0;" />
             <h1 class="m3-headline">Power Electronics &amp; DAB Lab</h1>
           </div>
           <p class="m3-body-lg">
@@ -99,7 +100,7 @@
             </button>
           </div>
           <button type="button" class="pwa-scale-btn" data-pwa-scale-toggle aria-pressed="false" title="Increase reading text size">A</button>
-          <span class="pwa-status-pill" data-pwa-status data-state="caching"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Caching…</span></span>
+          <span class="pwa-status-pill" data-pwa-status data-state="caching" role="status" aria-live="polite"><span class="pwa-status-dot" aria-hidden="true"></span><span class="pwa-status-text">Caching…</span></span>
           <button type="button" class="pwa-install-btn hidden" data-pwa-install>Install App</button>
         </div>
       </div>

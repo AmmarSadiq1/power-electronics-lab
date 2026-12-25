@@ -1,23 +1,31 @@
-/* High-Clarity Antigravity-Matched Palettes & Cross-Platform Typography
+/* High-Clarity Antigravity-Matched Material Design 3 Tokens & Cross-Platform Typography
  * Zero external CDN dependencies — paired with shared/fonts.css.
  */
 
 :root,
 html[data-standalone-theme="dark"] {
   color-scheme: dark;
+  /* Tonal Surface Container Scale (M3) */
   --background: #0b0e14;
+  --m3-surface-lowest: #080b10;
+  --m3-surface-low: #111622;
   --content: #121722;
-  --card: #171d29;
+  --m3-surface: #182030;
+  --card: #182030;
   --sidebar: #1c2434;
-  --m3-surface-high: #1f2738;
-  --m3-surface-highest: #2b354a;
+  --m3-surface-high: #202a3e;
+  --m3-surface-highest: #2b3750;
+  /* Outline & Outline Variant (outline >= 4.5:1 on card for WCAG 1.4.11) */
   --border: #414e68;
+  --m3-outline-variant: #2c364b;
   --card-border: #2c364b;
   --m3-outline: #7c8aa6;
+  /* Foreground & Content */
   --foreground: #f3f6fc;
   --muted-foreground: #b8c4da;
   --placeholder: #7c8aa6;
   --code-foreground: #e2eaff;
+  /* Primary & Tertiary Roles */
   --primary: #6ea8ff;
   --primary-foreground: #051733;
   --m3-primary-container: #123166;
@@ -29,35 +37,53 @@ html[data-standalone-theme="dark"] {
   --m3-tertiary-container: #0b3c46;
   --m3-on-tertiary-container: #d2fbf5;
   --link: #7cb8ff;
+  /* Semantic & Error Container Roles (M3) */
   --success: #4ade80;
   --warning: #fbbf24;
   --error: #fb7185;
+  --m3-on-error: #4a0715;
+  --m3-error-container: #5c1223;
+  --m3-on-error-container: #ffd9df;
+  /* Inverse Surface Roles for M3 Snackbars */
+  --m3-inverse-surface: #e6ecf7;
+  --m3-inverse-on-surface: #121722;
+  --m3-inverse-primary: #1d4ed8;
+  /* Chart Palette */
   --chart-1: #60a5fa;
   --chart-2: #2dd4bf;
   --chart-3: #fbbf24;
   --chart-4: #fb7185;
   --chart-5: #38bdf8;
   --chart-6: #4ade80;
-  --m3-elev-1: 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
-  --m3-elev-2: 0 8px 20px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
-  --btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  /* Subtle Dark Elevation (tonal surfaces carry primary hierarchy) */
+  --m3-elev-1: 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --m3-elev-2: 0 8px 20px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
 }
 
 html[data-standalone-theme="light"] {
   color-scheme: light;
+  /* Tonal Surface Container Scale (M3) */
   --background: #eef2f8;
+  --m3-surface-lowest: #ffffff;
+  --m3-surface-low: #f6f8fc;
   --content: #f5f7fc;
+  --m3-surface: #eef2f8;
   --card: #ffffff;
   --sidebar: #e3e9f4;
-  --m3-surface-high: #dde4f0;
-  --m3-surface-highest: #d2dbe9;
+  --m3-surface-high: #e3e9f4;
+  --m3-surface-highest: #d6dfee;
+  /* Outline & Outline Variant (outline >= 4.5:1 on card for WCAG 1.4.11) */
   --border: #94a3b8;
+  --m3-outline-variant: #cbd5e1;
   --card-border: #cbd5e1;
   --m3-outline: #64748b;
+  /* Foreground & Content */
   --foreground: #0f172a;
   --muted-foreground: #334155;
   --placeholder: #64748b;
   --code-foreground: #0f172a;
+  /* Primary & Tertiary Roles */
   --primary: #1d4ed8;
   --primary-foreground: #ffffff;
   --m3-primary-container: #dbeafe;
@@ -69,23 +95,33 @@ html[data-standalone-theme="light"] {
   --m3-tertiary-container: #ccfbf1;
   --m3-on-tertiary-container: #042f2e;
   --link: #1d4ed8;
+  /* Semantic & Error Container Roles (M3) */
   --success: #15803d;
   --warning: #b45309;
   --error: #be123c;
+  --m3-on-error: #ffffff;
+  --m3-error-container: #ffe4e6;
+  --m3-on-error-container: #881337;
+  /* Inverse Surface Roles for M3 Snackbars */
+  --m3-inverse-surface: #171d29;
+  --m3-inverse-on-surface: #f3f6fc;
+  --m3-inverse-primary: #8ab8ff;
+  /* Chart Palette */
   --chart-1: #1d4ed8;
   --chart-2: #0f766e;
   --chart-3: #b45309;
   --chart-4: #be123c;
   --chart-5: #0369a1;
   --chart-6: #15803d;
+  /* Light Elevation */
   --m3-elev-1: 0 1px 3px rgba(15, 23, 42, 0.09), 0 1px 2px rgba(15, 23, 42, 0.06);
   --m3-elev-2: 0 6px 16px rgba(15, 23, 42, 0.12), 0 2px 4px rgba(15, 23, 42, 0.08);
   --btn-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
 }
 
-/* Bundled cross-platform academic typography stacks */
+/* Bundled cross-platform academic typography stacks + M3 shape/motion/state tokens */
 html {
-  font-size: 16px;
+  font-size: 100%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -94,14 +130,29 @@ html {
   --font-serif: "Source Serif 4", "Charter", "Bitstream Charter", Georgia, Cambria, "Liberation Serif", serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
   --font-reading: var(--font-sans);
+  /* M3 6-step Shape Scale */
+  --m3-shape-xs: 4px;
+  --m3-shape-sm: 8px;
+  --m3-shape-md: 12px;
+  --m3-shape-lg: 16px;
+  --m3-shape-xl: 28px;
+  --m3-shape-full: 9999px;
+  /* M3 Motion & State-Layer Opacities */
+  --m3-ease: cubic-bezier(0.2, 0, 0, 1);
+  --m3-dur-short: 150ms;
+  --m3-dur-medium: 250ms;
+  --m3-state-hover: 8%;
+  --m3-state-pressed: 10%;
+  --m3-state-focus: 12%;
 }
 
 html[data-reading-font="serif"] {
   --font-reading: var(--font-serif);
 }
 
+/* Root percentage scaling propagates to every rem-sized component & respects OS font size */
 html[data-text-scale="large"] {
-  font-size: 17.5px;
+  font-size: 112.5%;
 }
 
 html,
@@ -133,13 +184,6 @@ body {
   font-size: 0.9375rem;
   line-height: 1.6;
 }
-
-/* Slight boost in reading comfort when A+ scale is enabled */
-html[data-text-scale="large"] .m3-body-lg { font-size: 1.04rem; }
-html[data-text-scale="large"] .m3-body { font-size: 0.98rem; }
-html[data-text-scale="large"] .m3-concept-card p { font-size: 0.98rem; }
-html[data-text-scale="large"] .m3-try-box p { font-size: 0.98rem; }
-html[data-text-scale="large"] .quiz-opt { font-size: 0.98rem; }
 
 /* Clear visual cue for external PDF/IEEE links when browsing offline */
 html[data-offline="1"] a.m3-res-link::after {
